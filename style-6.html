@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风格六：现代暗夜工业展厅风（Dark Showroom）｜欧百博</title>
+  <style>
+    :root { --bg:#0b0f17; --card:#131a26; --border:#232e42; --blue:#3b82f6; --ink:#f8fafc; --muted:#94a3b8; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; background:var(--bg); color:var(--ink); font-size:14px; line-height:1.55; }
+    a { text-decoration:none; color:inherit; }
+    .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .container { width:min(1220px,92%); margin:0 auto; }
+
+    .header { height:66px; background:rgba(11,15,23,0.9); border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; backdrop-filter:blur(10px); }
+    .header-inner { height:100%; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { height:26px; filter:brightness(0) invert(1); }
+    .brand span { font-size:13px; color:var(--muted); border-left:1px solid var(--border); padding-left:12px; }
+    .nav { display:flex; gap:20px; font-weight:600; color:var(--muted); }
+    .nav a:hover { color:#fff; }
+
+    .hero { padding:44px 0 56px; border-bottom:1px solid var(--border); }
+    .hero-grid { display:grid; grid-template-columns:1fr 1.1fr; gap:40px; align-items:center; }
+    .hero h1 { font-size:38px; font-weight:800; margin:10px 0 14px; }
+    .hero p { color:var(--muted); margin-bottom:22px; }
+    .dark-kv { display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:22px; }
+    .dark-tile { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:12px 14px; }
+    .dark-tile span { display:block; font-size:11.5px; color:var(--muted); }
+    .hero-img { border-radius:10px; overflow:hidden; border:1px solid var(--border); }
+    .hero-img img { width:100%; aspect-ratio:16/10; object-fit:cover; display:block; }
+
+    .sec { padding:48px 0; border-bottom:1px solid var(--border); }
+    .sec h2 { font-size:24px; font-weight:800; margin-bottom:18px; }
+    table { width:100%; border-collapse:collapse; background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    th { text-align:left; padding:12px 14px; font-size:12px; color:var(--muted); border-bottom:1px solid var(--border); background:#0f1520; }
+    td { padding:12px 14px; border-bottom:1px solid var(--border); }
+    .btn-d { padding:5px 12px; background:#1e293b; color:#60a5fa; border:1px solid #334155; border-radius:4px; cursor:pointer; font-size:12px; font-weight:600; }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .d-card { background:var(--card); border:1px solid var(--border); border-radius:8px; overflow:hidden; }
+    .d-card img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+    .d-card div { padding:12px 14px; }
+    .d-card strong { display:block; margin-bottom:3px; }
+    .d-card span { font-size:12.5px; color:var(--muted); }
+
+    .f-wrap { display:grid; grid-template-columns:0.9fr 1.1fr; gap:36px; }
+    .f-form { background:var(--card); border:1px solid var(--border); border-radius:8px; padding:22px; display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .f-form .full { grid-column:1/-1; }
+    .f-form input, .f-form textarea { width:100%; padding:10px 12px; background:#0b0f17; border:1px solid var(--border); color:#fff; border-radius:4px; font-family:inherit; }
+    .f-btn { height:40px; padding:0 24px; background:var(--blue); color:#fff; border:none; border-radius:4px; font-weight:700; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" /><span>风格六 · 暗夜工业展厅风</span></a>
+      <nav class="nav">
+        <a href="#specs">规格与组件</a><a href="#stock">库存</a><a href="#visits">客户来访</a><a href="#reviews">好评</a><a href="#faq">FAQ</a><a href="#contact">留言</a><a href="./index.html" style="color:#60a5fa">切换方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <span class="mono" style="color:#60a5fa;font-size:12px;font-weight:700">HOWO NX · WD615 · RHD</span>
+        <h1>驾驶室本体带车门</h1>
+        <p>高对比暗夜工业展厅视觉，点击下方任意组件即可弹窗查看独立实拍照片与对应参数。</p>
+        <div class="dark-kv">
+          <div class="dark-tile"><span>OEM 总成号</span><strong class="mono">AZ1771100004</strong></div>
+          <div class="dark-tile"><span>清单编号</span><strong class="mono">TT004360 · 01-01</strong></div>
+          <div class="dark-tile"><span>上级总成</span><strong class="mono">AC16710.10613</strong></div>
+          <div class="dark-tile"><span>总成构成</span><strong>10 项 · 共 49 件</strong></div>
+        </div>
+      </div>
+      <div class="hero-img"><img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200" alt="展厅" /></div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs"><div class="container"><h2>规格参数与组件明细</h2><table><thead><tr><th>序号</th><th>组件名称</th><th>OEM 料号</th><th>用量</th><th>安装位置</th><th style="text-align:right">查看</th></tr></thead><tbody id="dBody"></tbody></table></div></section>
+  <section class="sec" id="stock"><div class="container"><h2>库存照片板块</h2><div class="grid-3">
+    <div class="d-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/storage.jpg" /><div><strong>标准货架存储</strong><span>配件分区存放</span></div></div>
+    <div class="d-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/picking.jpg" /><div><strong>按单核对分拣</strong><span>依据清单配货</span></div></div>
+    <div class="d-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" /><div><strong>出口装柜发运</strong><span>钢架木箱加固</span></div></div>
+  </div></div></section>
+  <section class="sec" id="visits"><div class="container"><h2>国外客户来访照片板块</h2><div class="grid-3">
+    <div class="d-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/checking.jpg" /><div><strong>采购验货核对</strong><span>核对料号与包装</span></div></div>
+    <div class="d-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/forklift.jpg" /><div><strong>仓储区参观</strong><span>查看吊装流程</span></div></div>
+    <div class="d-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" /><div><strong>实车出货验收</strong><span>发运前漆面检查</span></div></div>
+  </div></div></section>
+  <section class="sec" id="reviews"><div class="container"><h2>客户好评截图板块（示例）</h2><div class="grid-3">
+    <div class="d-card" style="padding:16px"><p style="color:#cbd5e1;margin-bottom:8px">“暗夜展厅质感很强，配件与图号一目了然。”</p><span style="color:#60a5fa;font-size:12px">东南亚车队采购</span></div>
+    <div class="d-card" style="padding:16px"><p style="color:#cbd5e1;margin-bottom:8px">“M8 螺栓随总成配齐，装车非常省心。”</p><span style="color:#60a5fa;font-size:12px">非洲矿区经销商</span></div>
+    <div class="d-card" style="padding:16px"><p style="color:#cbd5e1;margin-bottom:8px">“包装稳固，发运响应快。”</p><span style="color:#60a5fa;font-size:12px">中亚售后中心</span></div>
+  </div></div></section>
+  <section class="sec" id="faq"><div class="container"><h2>FAQ 常见问题</h2><div class="grid-3">
+    <div class="d-card" style="padding:16px"><strong>含随套螺丝吗？</strong><p style="color:#94a3b8;margin-top:6px">包含 30 颗 M8 螺栓与 2 片胶片。</p></div>
+    <div class="d-card" style="padding:16px"><strong>支持 TX / MAX 吗？</strong><p style="color:#94a3b8;margin-top:6px">支持，留言提供车系与 VIN 即可。</p></div>
+    <div class="d-card" style="padding:16px"><strong>支持混装吗？</strong><p style="color:#94a3b8;margin-top:6px">支持整柜及与其他配件拼箱发运。</p></div>
+  </div></div></section>
+
+  <footer class="sec" id="contact" style="border-bottom:none">
+    <div class="container f-wrap">
+      <div><h2>页尾在线留言</h2><p style="color:#94a3b8;margin-top:8px">填写车型、料号与联系方式，24 小时内对接。</p></div>
+      <form class="f-form" onsubmit="event.preventDefault();document.getElementById('m6').hidden=false;">
+        <input type="text" required placeholder="姓名" /><input type="text" required placeholder="国家/公司" />
+        <input type="text" required placeholder="WhatsApp / 邮箱" /><input type="text" value="AZ1771100004" />
+        <textarea class="full" placeholder="需求说明"></textarea>
+        <div class="full"><button class="f-btn" type="submit">发送留言</button><span id="m6" hidden style="margin-left:12px;color:#60a5fa">已记录（演示）</span></div>
+      </form>
+    </div>
+  </footer>
+
+  <style>#dModal[hidden]{display:none !important;}</style>
+<div id="dModal" hidden style="position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:24px;background:rgba(0,0,0,0.8)">
+    <div style="width:min(760px,100%);background:#131a26;border:1px solid #232e42;border-radius:8px;display:grid;grid-template-columns:1fr 1fr;overflow:hidden">
+      <div style="background:#0b0f17;display:flex;align-items:center;justify-content:center;padding:20px;min-height:280px"><img id="dmImg" src="" style="max-width:100%;max-height:260px;object-fit:contain" /></div>
+      <div style="padding:22px;display:flex;flex-direction:column;justify-content:space-between;gap:12px">
+        <div>
+          <div style="display:flex;justify-content:space-between;align-items:center"><strong id="dmName" style="font-size:18px"></strong><button type="button" onclick="document.getElementById('dModal').hidden=true" style="padding:4px 10px;background:#1e293b;color:#fff;border:1px solid #334155;cursor:pointer">关闭</button></div>
+          <div style="margin-top:12px;font-size:13px">
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #232e42"><span style="color:#94a3b8">OEM 料号</span><strong class="mono" id="dmCode"></strong></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #232e42"><span style="color:#94a3b8">用量</span><strong class="mono" id="dmQty"></strong></div>
+            <div style="display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #232e42"><span style="color:#94a3b8">位置</span><strong id="dmPos"></strong></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const DPARTS = [
+      { seq:"01", code:"AZ1771210012", name:"右车门总成（右置）", qty:"1 件", pos:"右侧门框", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
+      { seq:"02", code:"AZ1771210011", name:"左车门总成（右置）", qty:"1 件", pos:"左侧门框", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/left-door.webp" },
+      { seq:"03", code:"WG1671210057", name:"左门上部铰链前总成", qty:"1 件", pos:"左门上安装位", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"07", code:"ZQ1840820", name:"六角法兰面螺栓M8", qty:"14 件", pos:"紧固位 A", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"08", code:"ZQ1840825", name:"六角法兰面螺栓M8", qty:"16 件", pos:"紧固位 B", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp" },
+      { seq:"10", code:"AZ1771180004", name:"白车身零件总成", qty:"1 件", pos:"主体壳体", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" }
+    ];
+    function showD(code) {
+      const p = DPARTS.find(x => x.code === code);
+      document.getElementById("dmImg").src = p.img;
+      document.getElementById("dmName").textContent = p.name;
+      document.getElementById("dmCode").textContent = p.code;
+      document.getElementById("dmQty").textContent = p.qty;
+      document.getElementById("dmPos").textContent = p.pos;
+      document.getElementById("dModal").hidden = false;
+    }
+    document.getElementById("dBody").innerHTML = DPARTS.map(p => `<tr><td class="mono">${p.seq}</td><td><strong>${p.name}</strong></td><td class="mono">${p.code}</td><td class="mono">${p.qty}</td><td>${p.pos}</td><td style="text-align:right"><button class="btn-d" type="button" onclick="showD('${p.code}')">查看照片与参数</button></td></tr>`).join("");
+  </script>
+</body>
+</html>

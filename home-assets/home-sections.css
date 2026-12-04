@@ -1,0 +1,90 @@
+body[data-variant=a]{--header-height:106px}
+html:has(body[data-variant=a]){scroll-padding-top:118px}
+body[data-variant=a] header{margin-bottom:calc(-1*var(--header-height))}
+body[data-variant=a] .flyout{max-height:calc(100svh - var(--header-height))}
+.contact-topbar{height:30px;background:#164dac;color:#fff;font-size:11px}
+.contact-topbar>.wrap{height:100%;display:flex;justify-content:space-between;align-items:center}
+.contact-topbar nav{display:flex;align-items:center;gap:18px;height:100%}
+.contact-entry{display:flex;align-items:center;justify-content:center;gap:7px;position:relative}
+.contact-entry img{width:18px;height:18px;filter:brightness(0) invert(1)}
+.contact-topbar .contact-entry{height:100%;font-size:11px;transition:opacity .18s}
+.contact-topbar .contact-entry:hover{opacity:.75}
+.contact-sidebar{position:fixed;z-index:11;right:15px;top:50%;transform:translateY(-50%);display:grid;gap:10px}
+.contact-sidebar .contact-entry{width:46px;height:46px;color:#164dac;background:#fff;border:1px solid #dae3ed;border-radius:50%;box-shadow:0 5px 18px #091c3820;transition:background .2s,transform .2s,box-shadow .2s}
+.contact-sidebar .contact-entry:hover,.contact-sidebar .contact-entry:focus-visible{background:#edf4ff;transform:translateX(-3px);box-shadow:0 7px 22px #091c3830}
+.contact-sidebar .contact-entry:active{transform:translateX(-3px) scale(.94)}
+.contact-sidebar img{width:21px;height:21px;filter:brightness(0) saturate(100%) invert(23%) sepia(76%) saturate(1601%) hue-rotate(202deg) brightness(90%)}
+.contact-sidebar .to-top{margin-top:5px;width:36px;height:36px;justify-self:center;background:#f4f7fb}
+.contact-sidebar .to-top img{width:17px;height:17px}
+.contact-sidebar .contact-entry>span{position:absolute;right:100%;margin-right:12px;white-space:nowrap;opacity:0;visibility:hidden;transform:translateX(6px);background:#fff;color:#152638;border:1px solid #e0e7f0;padding:9px 14px;border-radius:7px;box-shadow:0 4px 14px #091c3817;font-size:12px;transition:opacity .2s,transform .2s,visibility .2s;pointer-events:none}
+.contact-sidebar .contact-entry:is(:hover,:focus-visible)>span{opacity:1;visibility:visible;transform:none}
+.product-showcase{position:relative;background:linear-gradient(90deg,#07182de8 0%,#0a234bc7 52%,#102c50ac),url(https://truck-atlas-review-7c4m.vercel.app/images/warehouse-scene.webp) center/cover;color:#fff;padding:62px 0}
+.showcase-layout{display:grid;grid-template-columns:30% minmax(0,1fr);gap:5%;align-items:center}
+.showcase-copy h2{font-size:26px;line-height:1.35;letter-spacing:0}
+.showcase-copy h2>span{display:block;font:900 clamp(36px,3.7vw,58px)/1.08 'Archivo Banner',sans-serif;margin-bottom:20px;letter-spacing:-.035em}
+.showcase-copy>p{font-size:15px;line-height:1.9;color:#e0e9f5;margin-top:20px}
+.showcase-copy .showcase-models{font:600 19px/1.6 Arial;margin-top:28px;color:#fff}
+.showcase-models span{font-weight:400;opacity:.5;margin:0 12px}
+.showcase-copy .hero-action{margin-top:30px}
+.showcase-copy>small{display:block;font-size:11px;color:#d7e4f6;margin-top:22px}
+.showcase-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px}
+.showcase-product{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:116px;padding:12px 18px 12px 22px;background:#fff;border:1px solid #e2e7ed;border-radius:15px;color:#152638;position:relative;transition:transform .22s,box-shadow .22s}
+.showcase-product:hover{transform:translateY(-3px);box-shadow:0 9px 20px #00112c33}
+.showcase-product:focus-visible{outline:3px solid #a6c8ff;outline-offset:4px}
+.showcase-product-copy{position:relative;z-index:1;max-width:62%}
+.showcase-product strong{display:block;font-size:17px;font-weight:600;line-height:1.4;white-space:nowrap}
+.showcase-product small{display:block;font:12px/1.5 Arial,sans-serif;color:#687788;margin-top:6px}
+.showcase-photo{display:block;flex-shrink:0;width:92px;height:92px;background-image:url(https://truck-atlas-review-7c4m.vercel.app/images/products-sheet.webp);background-size:400% 200%;background-repeat:no-repeat}
+.showcase-arrow{position:absolute;bottom:8px;left:22px;color:#164dac;font-size:16px;opacity:0;transform:translate(-3px,3px);transition:opacity .2s,transform .2s}
+.showcase-product:hover .showcase-arrow{opacity:1;transform:none}
+.company-intro{display:grid;grid-template-columns:47% minmax(0,1fr);gap:6%;padding-block:76px;align-items:center}
+.company-intro-photo{position:relative;margin:0;aspect-ratio:1.28;overflow:hidden;border-radius:0 22px}
+.company-intro-photo>img{width:100%;height:100%;object-fit:cover;object-position:30% center;display:block}
+.company-intro-photo figcaption{position:absolute;bottom:13px;left:16px;color:white;background:#102438b3;border-radius:3px;padding:4px 8px;font-size:10px}
+.company-intro-copy h2{font-size:32px;letter-spacing:-.025em}
+.company-intro-copy h3{font-size:19px;font-weight:550;line-height:1.6;margin:14px 0 20px;letter-spacing:0;color:#164dac}
+.company-intro-copy p{font-size:15px;line-height:1.95;color:#53616f;margin-top:13px}
+.company-business{display:flex;gap:25px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px;font-size:13px;font-weight:600}
+.company-intro-action{display:inline-flex;align-items:center;gap:26px;background:#164dac;color:white;padding:13px 22px;margin-top:25px;border-radius:3px;font-size:14px;transition:background .2s}
+.company-intro-action:hover{background:#0c357f}
+.market-section{padding:58px 0;background:#f3f6f9}
+.market-layout{display:grid;grid-template-columns:35% minmax(0,1fr);background:#263a52;min-height:560px;color:white}
+.market-image{position:relative;overflow:hidden}
+.market-image img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.market-content{padding:40px 40px 36px}
+.market-content h2{font-size:23px;font-weight:500;letter-spacing:0;line-height:1.5}
+.market-content h2>span{display:block;font:900 clamp(24px,2.3vw,36px)/1.15 'Archivo Banner',sans-serif;margin-bottom:9px;letter-spacing:-.025em}
+.market-disclaimer{font-size:12px;line-height:1.7;color:#d4dfec;margin-top:12px}
+.market-grid{list-style:none;margin:29px 0 0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:20px 12px}
+.market-grid li{display:flex;flex-direction:column;align-items:center;gap:7px;min-width:0;text-align:center}
+.market-grid img{width:44px;height:33px;object-fit:cover;box-shadow:0 2px 4px #07142522}
+.market-grid span{font:12px/1.35 Arial,sans-serif;color:#fff;min-height:16px}
+body[data-variant=a] .collection-content{padding-top:clamp(116px,15vh,150px)}
+body[data-variant=a] .focus-field{padding-top:112px}
+body[data-variant=a] .wide-content{padding-top:140px}
+body[data-variant=a] .wide-scene>img{top:106px;width:min(100%,calc((100svh - 164px)*1.777))}
+@media(max-height:660px) and (min-width:900px){body[data-variant=a] .collection-content{padding-top:114px}body[data-variant=a] .focus-field{padding-top:108px}body[data-variant=a] .wide-content{padding-top:125px}body[data-variant=a] .wide-scene>img{top:106px;width:min(100%,calc((100svh - 156px)*1.777))}}
+@media(min-width:1000px) and (max-width:1300px){.showcase-layout{grid-template-columns:27% minmax(0,1fr);gap:4%}.showcase-product{padding-left:16px;padding-right:12px}.showcase-product strong{font-size:16px}.showcase-photo{width:85px;height:85px}.market-content{padding:34px 28px}.market-grid{column-gap:8px}.market-grid span{font-size:11px}.company-intro-copy h2{font-size:30px}}
+
+.nav-search{display:flex;align-items:center;flex-shrink:0;width:202px;height:39px;border:1px solid #cbd6e1;border-radius:5px;background:#f5f8fb;color:#19334d;transition:border-color .2s,box-shadow .2s}
+.nav-search input{width:100%;min-width:0;padding:10px 0 10px 12px;border:0;background:transparent;color:inherit;font-size:12px;outline:none}
+.nav-search input::placeholder{color:#6a7b8d}
+.nav-search button{display:grid;place-items:center;flex-shrink:0;width:38px;height:37px;border-radius:0 4px 4px 0;transition:background .2s}
+.nav-search button:hover{background:#dbe7f6}
+.nav-search:focus-within{border-color:#518bdd;box-shadow:0 0 0 3px #548ee626}
+body[data-banner-tone=dark]:not(.past-banner) .nav-search{background:#ffffff12;border-color:#ffffff66;color:#fff}
+body[data-banner-tone=dark]:not(.past-banner) .nav-search input::placeholder{color:#dae3ee}
+body[data-banner-tone=dark]:not(.past-banner) .nav-search button:hover{background:#ffffff22}
+.partshero .banner-cta{background:#fff;color:#164dac;border:1px solid #fff;padding:12px 16px 12px 22px;border-radius:4px;gap:28px;box-shadow:0 4px 15px #05132718;transition:background .2s,transform .2s,box-shadow .2s}
+.partshero .banner-cta span{display:grid;place-items:center;width:27px;height:27px;background:#e9f0fa;border-radius:3px;font-size:19px}
+.partshero .banner-cta:hover{background:#eaf2ff;transform:translateY(-2px);box-shadow:0 7px 20px #05132730}
+.partshero .banner-cta:hover span{transform:translateX(2px)}
+.partshero .banner-cta:active{transform:scale(.98)}
+@media(min-width:1000px) and (max-width:1300px){.nav-search{width:185px}}
+@media(max-height:660px) and (min-width:900px){.partshero .banner-cta{padding-block:8px}.partshero .banner-cta span{height:23px}}
+/* Quiet, grouped contact rail */
+.contact-sidebar{right:20px;gap:2px;padding:6px;border:1px solid #dbe5f0;background:#fffffff2;border-radius:28px;box-shadow:0 12px 34px #0b25432a;backdrop-filter:blur(10px)}
+.contact-sidebar .contact-entry{width:42px;height:42px;border:0;box-shadow:none;background:transparent}
+.contact-sidebar .contact-entry:hover,.contact-sidebar .contact-entry:focus-visible{background:#eaf2ff;box-shadow:none;transform:scale(1.06)}
+.contact-sidebar .to-top{margin-top:5px;border-top:1px solid #dbe5f0;border-radius:0 0 22px 22px;width:42px;height:39px;background:transparent}
+.contact-sidebar .contact-entry:focus-visible{outline:2px solid #1764c4;outline-offset:2px}

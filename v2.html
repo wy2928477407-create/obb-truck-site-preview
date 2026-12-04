@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案二：现代工业门户 · 折叠参数与双视图｜AZ1771100004</title>
+  <style>
+    :root {
+      --blue: #053984;
+      --ink: #0f172a;
+      --text: #334155;
+      --muted: #64748b;
+      --surface: #f5f7fa;
+      --border: #dfe6ee;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--surface);
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    a { text-decoration: none; color: inherit; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .container { width: min(1240px, 92%); margin: 0 auto; }
+
+    .header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border);
+      height: 68px;
+      display: flex;
+      align-items: center;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; width: 100%; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand img { height: 26px; }
+    .brand span { font-size: 13px; color: var(--muted); border-left: 1px solid var(--border); padding-left: 12px; }
+    .nav { display: flex; gap: 24px; font-weight: 600; color: var(--text); }
+    .nav a:hover { color: var(--blue); }
+    .btn-top {
+      background: var(--blue); color: #ffffff; padding: 8px 16px; border-radius: 6px; font-size: 13px; font-weight: 600;
+    }
+
+    .main { padding: 24px 0 56px; }
+    .crumb { font-size: 12.5px; color: var(--muted); margin-bottom: 16px; }
+
+    .pdp-shell {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 24px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px;
+    }
+    .gallery-stage {
+      aspect-ratio: 4 / 3;
+      background: #f8fafc;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      overflow: hidden;
+    }
+    .gallery-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .thumb-row {
+      margin-top: 12px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    .thumb-card {
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 4px;
+      background: #ffffff;
+      cursor: pointer;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .thumb-card img { width: 100%; height: 54px; object-fit: cover; border-radius: 4px; display: block; margin-bottom: 4px; }
+    .thumb-card.is-active { border-color: var(--blue); color: var(--blue); font-weight: 700; background: #eef4fc; }
+
+    .info-side { display: flex; flex-direction: column; gap: 16px; }
+    .badge-line { display: flex; align-items: center; gap: 10px; }
+    .series-tag { font-size: 12px; font-weight: 700; color: var(--blue); background: #eef4fc; padding: 3px 10px; border-radius: 4px; }
+    .info-side h1 { font-size: 28px; font-weight: 800; }
+    .mpn-row { display: flex; align-items: center; gap: 12px; font-size: 15px; }
+    .copy-chip {
+      border: 1px solid #bfdbfe; background: #eff6ff; color: var(--blue);
+      padding: 4px 10px; border-radius: 4px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+
+    /* 手风琴折叠面板 */
+    .accordion { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; }
+    .acc-item { border-bottom: 1px solid var(--border); }
+    .acc-item:last-child { border-bottom: none; }
+    .acc-btn {
+      width: 100%; text-align: left; background: #f8fafc; border: none; padding: 12px 14px;
+      font-size: 13.5px; font-weight: 700; color: var(--ink); cursor: pointer;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .acc-body { padding: 12px 14px; background: #ffffff; font-size: 13px; color: var(--text); }
+    .acc-body[hidden] { display: none; }
+    .kv { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #e2e8f0; }
+    .kv:last-child { border-bottom: none; }
+
+    .cta-row { display: flex; gap: 10px; margin-top: auto; }
+    .btn-primary {
+      flex: 1; height: 42px; display: inline-flex; align-items: center; justify-content: center;
+      background: var(--blue); color: #ffffff; font-weight: 600; border-radius: 6px;
+    }
+    .btn-sec {
+      height: 42px; padding: 0 16px; display: inline-flex; align-items: center; justify-content: center;
+      border: 1px solid var(--border); background: #ffffff; color: var(--ink); font-weight: 600; border-radius: 6px;
+    }
+
+    /* 下方双视图切换区 */
+    .bom-box {
+      margin-top: 24px; background: #ffffff; border: 1px solid var(--border); border-radius: 8px; padding: 24px;
+    }
+    .bom-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px; }
+    .bom-head h2 { font-size: 20px; font-weight: 800; }
+    .view-switch { display: flex; gap: 6px; background: var(--surface); padding: 4px; border-radius: 6px; }
+    .view-btn {
+      border: none; background: transparent; padding: 6px 14px; border-radius: 4px;
+      font-size: 13px; font-weight: 600; color: var(--muted); cursor: pointer;
+    }
+    .view-btn.is-active { background: #ffffff; color: var(--blue); box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+
+    .cards-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .p-card { border: 1px solid var(--border); border-radius: 6px; overflow: hidden; display: flex; flex-direction: column; }
+    .p-card-img { height: 150px; background: #f8fafc; display: flex; align-items: center; justify-content: center; padding: 10px; border-bottom: 1px solid var(--border); }
+    .p-card-img img { max-width: 100%; max-height: 100%; object-fit: contain; }
+    .p-card-body { padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; }
+    .p-card-body strong { font-size: 14px; }
+    .p-card-meta { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--muted); }
+
+    .tbl { width: 100%; border-collapse: collapse; }
+    .tbl th { text-align: left; padding: 10px 12px; background: #f8fafc; border-bottom: 1px solid var(--border); font-size: 12.5px; color: var(--muted); }
+    .tbl td { padding: 11px 12px; border-bottom: 1px solid var(--border); }
+    .link-blue { color: var(--blue); font-weight: 600; }
+
+    .footer { background: #0f172a; color: #94a3b8; padding: 22px 0; font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="https://truck-atlas-review-7c4m.vercel.app/a.html">
+        <img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" />
+        <span>现代工业门户 · 方案二预览</span>
+      </a>
+      <nav class="nav">
+        <a href="./index.html">切换方案</a>
+        <a href="#bom">零件视图</a>
+        <a href="https://truck-atlas-review-7c4m.vercel.app/single-parts/index.html">单品目录</a>
+      </nav>
+      <a class="btn-top" href="https://truck-atlas-review-7c4m.vercel.app/AZ1771100004-parts.csv" target="_blank" rel="noopener">下载 CSV 清单</a>
+    </div>
+  </header>
+
+  <main class="main">
+    <div class="container">
+      <div class="crumb">驾驶室配件 / 驾驶室本体 / <span class="mono">AZ1771100004</span></div>
+
+      <section class="pdp-shell">
+        <div>
+          <div class="gallery-stage">
+            <img id="mainImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200" alt="驾驶室总成" />
+          </div>
+          <div class="thumb-row">
+            <button class="thumb-card is-active" type="button" data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200">
+              <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=400" alt="展台" />展台外观
+            </button>
+            <button class="thumb-card" type="button" data-src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" alt="NX" />NX 实拍
+            </button>
+            <button class="thumb-card" type="button" data-src="./assets/parts-hinge-bolts.jpg">
+              <img src="./assets/parts-hinge-bolts.jpg" alt="铰链螺栓" />铰链与螺栓
+            </button>
+            <button class="thumb-card" type="button" data-src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" alt="白车身" />白车身后侧
+            </button>
+          </div>
+        </div>
+
+        <div class="info-side">
+          <div class="badge-line">
+            <span class="series-tag mono">HOWO NX · WD615</span>
+            <span class="series-tag">右置驾驶 RHD</span>
+          </div>
+          <h1>驾驶室本体带车门</h1>
+          <div class="mpn-row">
+            <span style="color:#64748b">OEM 总成料号</span>
+            <strong class="mono">AZ1771100004</strong>
+            <button class="copy-chip" type="button" data-copy="AZ1771100004">复制</button>
+          </div>
+
+          <div class="accordion">
+            <div class="acc-item">
+              <button class="acc-btn" type="button"><span>1. 车型与适配配置</span><span>−</span></button>
+              <div class="acc-body">
+                <div class="kv"><span>清单车型</span><strong>HOWO NX · WD615</strong></div>
+                <div class="kv"><span>驾驶室型号</span><strong>H76L / H77L（右置 RHD）</strong></div>
+                <div class="kv"><span>原清单号</span><strong class="mono">TT004360 · 01-01</strong></div>
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-btn" type="button"><span>2. 装配层级与构成</span><span>+</span></button>
+              <div class="acc-body" hidden>
+                <div class="kv"><span>上级总成</span><strong class="mono">AC16710.10613</strong></div>
+                <div class="kv"><span>下级部件</span><a class="link-blue mono" href="https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771180004.html">AZ1771180004</a></div>
+                <div class="kv"><span>构成数量</span><strong>10 项零件 · 共 49 件</strong></div>
+              </div>
+            </div>
+            <div class="acc-item">
+              <button class="acc-btn" type="button"><span>3. 实拍区分与资质说明</span><span>+</span></button>
+              <div class="acc-body" hidden>
+                <p>区分单件实物、铰链组照与所属总成实拍；支持 ISO 9001 / ISO 14001 体系证书样本核验。</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="cta-row">
+            <a class="btn-primary" href="#bom">浏览总成零件（10 项）</a>
+            <a class="btn-sec" href="https://truck-atlas-review-7c4m.vercel.app/single-parts/index.html">单品目录</a>
+          </div>
+        </div>
+      </section>
+
+      <section class="bom-box" id="bom">
+        <div class="bom-head">
+          <h2>总成内零件（支持图卡 / 明细双视图切换）</h2>
+          <div class="view-switch">
+            <button class="view-btn is-active" type="button" data-view="cards">图卡视图</button>
+            <button class="view-btn" type="button" data-view="table">紧凑列表</button>
+          </div>
+        </div>
+        <div id="viewCards" class="cards-3"></div>
+        <div id="viewTable" hidden>
+          <table class="tbl">
+            <thead><tr><th>序号</th><th>零件名称</th><th>料号</th><th style="text-align:right">用量</th><th>属性</th><th>链接</th></tr></thead>
+            <tbody id="tblBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span>欧百博 · 重卡配件目录（方案二：现代工业门户风）</span>
+      <a href="./index.html">返回方案对比</a>
+    </div>
+  </footer>
+
+  <script>
+    const PARTS = [
+      { seq:"01", code:"AZ1771210012", name:"右车门总成（右置）", qty:1, tag:"单件实物", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771210012.html" },
+      { seq:"02", code:"AZ1771210011", name:"左车门总成（右置）", qty:1, tag:"单件实物", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/left-door.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771210011.html" },
+      { seq:"03", code:"WG1671210057", name:"左门上部铰链前总成", qty:1, tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210057.html" },
+      { seq:"04", code:"WG1671210058", name:"右门上部铰链前总成", qty:1, tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210058.html" },
+      { seq:"05", code:"WG1671210059", name:"左门下部铰链前总成", qty:1, tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210059.html" },
+      { seq:"06", code:"WG1671210060", name:"右门下部铰链前总成", qty:1, tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210060.html" },
+      { seq:"07", code:"ZQ1840820", name:"六角法兰面螺栓M8", qty:14, tag:"单件实物", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/zq1840820.html" },
+      { seq:"08", code:"ZQ1840825", name:"六角法兰面螺栓M8", qty:16, tag:"总成实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/zq1840825.html" },
+      { seq:"09", code:"WG1671210139", name:"车门补强胶片", qty:2, tag:"总成实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210139.html" },
+      { seq:"10", code:"AZ1771180004", name:"白车身零件总成（右置）", qty:1, tag:"总成实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771180004.html" }
+    ];
+    document.querySelectorAll(".thumb-card").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".thumb-card").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        document.getElementById("mainImg").src = btn.dataset.src;
+      });
+    });
+    document.querySelectorAll(".acc-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const body = btn.nextElementSibling;
+        const open = body.hidden;
+        body.hidden = !open;
+        btn.lastElementChild.textContent = open ? "−" : "+";
+      });
+    });
+    document.querySelectorAll(".view-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".view-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        const isCards = btn.dataset.view === "cards";
+        document.getElementById("viewCards").hidden = !isCards;
+        document.getElementById("viewTable").hidden = isCards;
+      });
+    });
+    document.getElementById("viewCards").innerHTML = PARTS.map(p => `
+      <article class="p-card">
+        <div class="p-card-img"><img src="${p.img}" alt="${p.name}" loading="lazy" /></div>
+        <div class="p-card-body">
+          <strong>${p.name}</strong>
+          <div class="p-card-meta"><span class="mono">${p.code}</span><span>每套 ${p.qty} 件</span></div>
+          <div class="p-card-meta"><span>${p.tag}</span><a class="link-blue" href="${p.url}">单品页</a></div>
+        </div>
+      </article>`).join("");
+    document.getElementById("tblBody").innerHTML = PARTS.map(p => `
+      <tr>
+        <td class="mono">${p.seq}</td>
+        <td><strong>${p.name}</strong></td>
+        <td class="mono">${p.code}</td>
+        <td class="mono" style="text-align:right;font-weight:700">${p.qty}</td>
+        <td>${p.tag}</td>
+        <td><a class="link-blue" href="${p.url}">单品页</a></td>
+      </tr>`).join("");
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-copy]");
+      if (!b) return;
+      navigator.clipboard?.writeText(b.dataset.copy).catch(()=>{});
+      const old = b.textContent; b.textContent = "已复制"; setTimeout(()=> b.textContent = old, 1000);
+    });
+  </script>
+</body>
+</html>

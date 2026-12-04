@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>方案三：McMaster / EPC 精密工程手册风｜AZ1771100004</title>
+  <style>
+    :root {
+      --ink: #111827;
+      --muted: #6b7280;
+      --accent: #0f4c81;
+      --line: #d1d5db;
+      --bg: #ffffff;
+      --tint: #f9fafb;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 13.5px;
+      line-height: 1.5;
+    }
+    a { text-decoration: none; color: inherit; }
+    .mono { font-family: ui-monospace, Menlo, Consolas, monospace; font-variant-numeric: tabular-nums; }
+    .wrap { width: min(1240px, 94%); margin: 0 auto; }
+
+    .topbar {
+      border-bottom: 2px solid var(--ink);
+      padding: 14px 0;
+    }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; }
+    .brand { display: flex; align-items: center; gap: 14px; }
+    .brand img { height: 24px; }
+    .brand span { font-size: 12.5px; color: var(--muted); }
+    .top-links { display: flex; gap: 20px; font-weight: 600; }
+    .top-links a:hover { color: var(--accent); text-decoration: underline; }
+
+    .doc-head {
+      padding: 20px 0 16px;
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+    }
+    .doc-head h1 { font-size: 26px; font-weight: 800; }
+    .doc-meta { font-size: 13px; color: var(--muted); margin-top: 4px; }
+    .doc-actions { display: flex; gap: 10px; }
+    .btn-epc {
+      padding: 7px 14px; border: 1px solid var(--ink); font-weight: 600; font-size: 12.5px; background: #ffffff;
+    }
+    .btn-epc.is-dark { background: var(--ink); color: #ffffff; }
+
+    /* 精密手册左右一体：左图 + 右直接就是 BOM 速查表 */
+    .epc-workspace {
+      display: grid;
+      grid-template-columns: 360px minmax(0, 1fr);
+      gap: 28px;
+      padding: 24px 0 40px;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .epc-figure { border: 1px solid var(--line); background: var(--tint); }
+    .epc-figure img { width: 100%; aspect-ratio: 4/3; object-fit: cover; display: block; }
+    .epc-angles { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); }
+    .epc-angles button {
+      border: none; border-right: 1px solid var(--line); background: #ffffff; padding: 8px 6px;
+      font-size: 12px; cursor: pointer; font-weight: 600; color: var(--muted);
+    }
+    .epc-angles button:last-child { border-right: none; }
+    .epc-angles button.is-active { background: var(--ink); color: #ffffff; }
+
+    .epc-specs {
+      margin-top: 16px; border: 1px solid var(--line); font-size: 12.5px;
+    }
+    .epc-specs div {
+      display: flex; justify-content: space-between; padding: 8px 10px; border-bottom: 1px solid var(--line);
+    }
+    .epc-specs div:last-child { border-bottom: none; }
+    .epc-specs span { color: var(--muted); }
+
+    .epc-table-title {
+      font-size: 15px; font-weight: 800; margin-bottom: 10px; display: flex; justify-content: space-between;
+    }
+    .epc-table { width: 100%; border-collapse: collapse; border: 1px solid var(--line); }
+    .epc-table th {
+      background: var(--tint); text-align: left; padding: 9px 10px; font-size: 12px;
+      border-bottom: 1px solid var(--ink); color: var(--ink);
+    }
+    .epc-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); }
+    .epc-table tr:hover td { background: #f3f6fa; }
+    .copy-epc {
+      background: none; border: none; color: var(--accent); font-weight: 700; cursor: pointer; text-decoration: underline;
+    }
+
+    .bottom-strip {
+      padding: 24px 0 48px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+    }
+    .mini-box { border: 1px solid var(--line); padding: 14px; background: var(--tint); }
+    .mini-box h3 { font-size: 13px; margin-bottom: 8px; }
+    .mini-box p { font-size: 12.5px; color: var(--muted); }
+
+    .footer { border-top: 1px solid var(--line); padding: 18px 0; font-size: 12px; color: var(--muted); }
+    .footer-inner { display: flex; justify-content: space-between; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <div class="brand">
+        <img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" />
+        <span>EPC 精密工程手册版 · 方案三预览</span>
+      </div>
+      <nav class="top-links">
+        <a href="./index.html">切换方案</a>
+        <a href="https://truck-atlas-review-7c4m.vercel.app/single-parts/index.html">单品目录</a>
+        <a href="https://truck-atlas-review-7c4m.vercel.app/AZ1771100004-parts.csv" target="_blank" rel="noopener">CSV 导出</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="doc-head">
+      <div>
+        <h1>驾驶室本体带车门 <span class="mono" style="font-size:18px;color:#0f4c81">AZ1771100004</span></h1>
+        <div class="doc-meta">清单 TT004360 · HOWO NX · WD615（H76L / H77L 右置 RHD）· 上级 AC16710.10613</div>
+      </div>
+      <div class="doc-actions">
+        <button class="btn-epc" type="button" data-copy="AZ1771100004">复制总成号</button>
+        <a class="btn-epc is-dark" href="https://truck-atlas-review-7c4m.vercel.app/AZ1771100004-parts.csv" target="_blank" rel="noopener">下载 BOM (CSV)</a>
+      </div>
+    </div>
+
+    <section class="epc-workspace">
+      <div>
+        <div class="epc-figure">
+          <img id="epcImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200" alt="驾驶室总成" />
+          <div class="epc-angles">
+            <button class="is-active" type="button" data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200">展台外观</button>
+            <button type="button" data-src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp">NX 实拍</button>
+            <button type="button" data-src="./assets/parts-hinge-bolts.jpg">铰链螺栓</button>
+          </div>
+        </div>
+        <div class="epc-specs">
+          <div><span>清单编号</span><strong class="mono">TT004360 · 01-01</strong></div>
+          <div><span>驾驶位置</span><strong>右置（RHD）</strong></div>
+          <div><span>上级总成</span><strong class="mono">AC16710.10613</strong></div>
+          <div><span>下级白车身</span><a class="mono" style="color:#0f4c81;font-weight:700" href="https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771180004.html">AZ1771180004</a></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="epc-table-title">
+          <span>构成零件速查索引表（10 项 / 49 件）</span>
+          <span class="mono" style="font-size:12px;color:#6b7280">TT004360</span>
+        </div>
+        <table class="epc-table">
+          <thead>
+            <tr><th>#</th><th>零件名称</th><th>OEM 料号</th><th style="text-align:right">用量</th><th>实拍属性</th><th>单品页</th></tr>
+          </thead>
+          <tbody id="epcBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="bottom-strip">
+      <div class="mini-box">
+        <h3>铰链与螺栓区分</h3>
+        <p>四款铰链共用组照，按完整料号区分安装侧；M8 螺栓分 ZQ1840820（14件）与 ZQ1840825（16件）。</p>
+      </div>
+      <div class="mini-box">
+        <h3>仓储发运样图</h3>
+        <p>标准货架存储、按单分拣与装车发运版式已备，正式上线前替换为自有仓库实拍。</p>
+      </div>
+      <div class="mini-box">
+        <h3>质量体系样本</h3>
+        <p>支持查看 <a style="color:#0f4c81;text-decoration:underline" href="https://truck-atlas-review-7c4m.vercel.app/docs/tqcsi-iso-9001-sample.pdf" target="_blank">ISO 9001</a> 与 <a style="color:#0f4c81;text-decoration:underline" href="https://truck-atlas-review-7c4m.vercel.app/docs/tqcsi-iso-14001-sample.pdf" target="_blank">ISO 14001</a> 样本。</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap footer-inner">
+      <span>欧百博 · 重卡配件目录（方案三：EPC 精密手册风）</span>
+      <a href="./index.html">返回方案对比</a>
+    </div>
+  </footer>
+
+  <script>
+    const PARTS = [
+      { seq:"01", code:"AZ1771210012", name:"右车门总成（右置）", qty:1, tag:"单件实物", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771210012.html" },
+      { seq:"02", code:"AZ1771210011", name:"左车门总成（右置）", qty:1, tag:"单件实物", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771210011.html" },
+      { seq:"03", code:"WG1671210057", name:"左门上部铰链前总成", qty:1, tag:"铰链组照", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210057.html" },
+      { seq:"04", code:"WG1671210058", name:"右门上部铰链前总成", qty:1, tag:"铰链组照", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210058.html" },
+      { seq:"05", code:"WG1671210059", name:"左门下部铰链前总成", qty:1, tag:"铰链组照", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210059.html" },
+      { seq:"06", code:"WG1671210060", name:"右门下部铰链前总成", qty:1, tag:"铰链组照", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210060.html" },
+      { seq:"07", code:"ZQ1840820", name:"六角法兰面螺栓M8", qty:14, tag:"单件实物", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/zq1840820.html" },
+      { seq:"08", code:"ZQ1840825", name:"六角法兰面螺栓M8", qty:16, tag:"总成实拍", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/zq1840825.html" },
+      { seq:"09", code:"WG1671210139", name:"车门补强胶片", qty:2, tag:"总成实拍", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210139.html" },
+      { seq:"10", code:"AZ1771180004", name:"白车身零件总成（右置）", qty:1, tag:"总成实拍", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771180004.html" }
+    ];
+    document.querySelectorAll(".epc-angles button").forEach(b => {
+      b.addEventListener("click", () => {
+        document.querySelectorAll(".epc-angles button").forEach(x => x.classList.remove("is-active"));
+        b.classList.add("is-active");
+        document.getElementById("epcImg").src = b.dataset.src;
+      });
+    });
+    document.getElementById("epcBody").innerHTML = PARTS.map(p => `
+      <tr>
+        <td class="mono">${p.seq}</td>
+        <td><strong>${p.name}</strong></td>
+        <td><button class="copy-epc mono" type="button" data-copy="${p.code}">${p.code}</button></td>
+        <td class="mono" style="text-align:right;font-weight:700">${p.qty}</td>
+        <td style="color:#6b7280">${p.tag}</td>
+        <td><a style="color:#0f4c81;font-weight:600" href="${p.url}">单品页</a></td>
+      </tr>`).join("");
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-copy]");
+      if (!b) return;
+      navigator.clipboard?.writeText(b.dataset.copy).catch(()=>{});
+      const old = b.textContent; b.textContent = "已复制"; setTimeout(()=> b.textContent = old, 1000);
+    });
+  </script>
+</body>
+</html>

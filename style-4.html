@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风格四：中心驾驶室环绕图谱风（PDF 第13页交互版）｜欧百博</title>
+  <style>
+    :root { --blue:#053984; --ink:#0f172a; --muted:#64748b; --bg:#f8fafc; --border:#e2e8f0; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:#fff; font-size:14px; line-height:1.55; }
+    a { text-decoration:none; color:inherit; }
+    .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .container { width:min(1240px,92%); margin:0 auto; }
+
+    .header { height:64px; border-bottom:1px solid var(--border); background:#fff; position:sticky; top:0; z-index:40; }
+    .header-inner { height:100%; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { height:26px; }
+    .brand span { font-size:13px; color:var(--muted); border-left:1px solid var(--border); padding-left:12px; }
+    .nav { display:flex; gap:20px; font-weight:600; font-size:13.5px; }
+    .nav a:hover { color:var(--blue); }
+
+    /* 环绕图谱首屏 */
+    .surround-hero { padding:32px 0 48px; background:var(--bg); border-bottom:1px solid var(--border); }
+    .hero-top { text-align:center; margin-bottom:26px; }
+    .hero-top span { font-size:12px; font-weight:700; color:var(--blue); letter-spacing:0.06em; }
+    .hero-top h1 { font-size:32px; font-weight:800; margin:6px 0; }
+    .hero-top p { color:var(--muted); font-size:14px; }
+
+    .surround-grid { display:grid; grid-template-columns:280px minmax(0,1fr) 280px; gap:20px; align-items:center; }
+    .node-col { display:flex; flex-direction:column; gap:12px; }
+    .node-card {
+      background:#fff; border:1px solid var(--border); border-radius:8px; padding:10px 12px;
+      display:flex; align-items:center; gap:10px; cursor:pointer; text-align:left; transition:border-color 0.15s;
+    }
+    .node-card:hover, .node-card.is-active { border-color:var(--blue); background:#eef4fc; }
+    .node-card img { width:52px; height:42px; object-fit:contain; background:#f8fafc; border-radius:4px; flex-shrink:0; }
+    .node-card strong { display:block; font-size:13px; }
+    .node-card span { font-size:11.5px; color:var(--muted); }
+
+    .center-cab {
+      background:#fff; border:1px solid var(--border); border-radius:12px; padding:16px; text-align:center;
+    }
+    .center-cab img { width:100%; aspect-ratio:4/3; object-fit:cover; border-radius:8px; display:block; }
+    .center-caption { margin-top:12px; padding-top:12px; border-top:1px solid var(--border); display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+
+    /* 下方 6 大板块 */
+    .sec { padding:46px 0; border-bottom:1px solid var(--border); }
+    .sec h2 { font-size:22px; font-weight:800; margin-bottom:16px; }
+    table { width:100%; border-collapse:collapse; border:1px solid var(--border); }
+    th { background:var(--bg); padding:10px 12px; text-align:left; font-size:12px; color:var(--muted); border-bottom:1px solid var(--border); }
+    td { padding:10px 12px; border-bottom:1px solid var(--border); }
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:16px; }
+    .card-3 { border:1px solid var(--border); border-radius:8px; overflow:hidden; background:#fff; }
+    .card-3 img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+    .card-3 div { padding:12px; }
+    .card-3 strong { display:block; margin-bottom:4px; }
+    .card-3 span { font-size:12.5px; color:var(--muted); }
+    .rev { border:1px solid var(--border); border-radius:8px; padding:16px; background:var(--bg); }
+    .faq-item { border:1px solid var(--border); border-radius:8px; padding:14px 16px; background:#fff; }
+    .footer-form { background:#0f172a; color:#fff; padding:48px 0 28px; }
+    .f-grid { display:grid; grid-template-columns:0.9fr 1.1fr; gap:36px; }
+    .f-box { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .f-box .full { grid-column:1/-1; }
+    .f-box input, .f-box textarea { width:100%; padding:9px 12px; border:1px solid #334155; background:#1e293b; color:#fff; border-radius:4px; font-family:inherit; }
+    .f-btn { height:40px; padding:0 22px; background:#2563eb; color:#fff; border:none; border-radius:4px; font-weight:600; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" /><span>风格四 · 中心驾驶室环绕图谱风</span></a>
+      <nav class="nav">
+        <a href="#surround">环绕图谱</a><a href="#specs">规格参数</a><a href="#stock">库存</a><a href="#visits">客户来访</a><a href="#reviews">好评</a><a href="#faq">FAQ</a><a href="#contact">留言</a><a href="./index.html" style="color:#053984">切换方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="surround-hero" id="surround">
+    <div class="container">
+      <div class="hero-top">
+        <span class="mono">HOWO NX · AZ1771100004 · TT004360</span>
+        <h1>驾驶室本体带车门 · 环绕部件图谱</h1>
+        <p>借鉴画册第 13 页环绕视觉：点击两侧任意组件，中间立即切换展示该组件实拍图与对应规格参数</p>
+      </div>
+      <div class="surround-grid">
+        <div class="node-col" id="leftNodes"></div>
+        <div class="center-cab">
+          <img id="centerImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200" alt="中心驾驶室" />
+          <div class="center-caption">
+            <strong id="centerTitle">驾驶室本体带车门 · AZ1771100004</strong>
+            <span id="centerMeta" class="mono" style="color:#053984;font-weight:700">HOWO NX · WD615 · 右置 RHD</span>
+          </div>
+        </div>
+        <div class="node-col" id="rightNodes"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="specs"><div class="container"><h2>规格参数与 BOM 清单</h2><table><thead><tr><th>序号</th><th>组件名称</th><th>OEM 料号</th><th>用量</th><th>安装位置</th></tr></thead><tbody id="s4Body"></tbody></table></div></section>
+  <section class="sec" id="stock"><div class="container"><h2>库存照片板块</h2><div class="grid-3">
+    <div class="card-3"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/storage.jpg" /><div><strong>标准货架存储</strong><span>分区存放驾驶室配件</span></div></div>
+    <div class="card-3"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/picking.jpg" /><div><strong>按单核对分拣</strong><span>对照 TT004360 清单配货</span></div></div>
+    <div class="card-3"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" /><div><strong>出口装柜发运</strong><span>钢架木箱防震加固</span></div></div>
+  </div></div></section>
+  <section class="sec" id="visits"><div class="container"><h2>国外客户来访照片板块</h2><div class="grid-3">
+    <div class="card-3"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/checking.jpg" /><div><strong>采购商现场核对</strong><span>核验 OEM 料号与标签</span></div></div>
+    <div class="card-3"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/forklift.jpg" /><div><strong>仓储作业参观</strong><span>查看大件吊装流程</span></div></div>
+    <div class="card-3"><img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" /><div><strong>总成出库验收</strong><span>漆面与门隙实车检查</span></div></div>
+  </div></div></section>
+  <section class="sec" id="reviews"><div class="container"><h2>客户好评截图板块（示例）</h2><div class="grid-3">
+    <div class="rev"><p>“环绕图谱一眼看懂车门和铰链位置，下单不出错。”</p><span style="font-size:12px;color:#64748b">东南亚车队采购</span></div>
+    <div class="rev"><p>“M8 螺栓随套配齐，省去单独核对的麻烦。”</p><span style="font-size:12px;color:#64748b">非洲矿区经销商</span></div>
+    <div class="rev"><p>“海运木箱打包稳固，到港直接装车。”</p><span style="font-size:12px;color:#64748b">中亚售后服务中心</span></div>
+  </div></div></section>
+  <section class="sec" id="faq"><div class="container"><h2>常见问题 FAQ</h2><div class="grid-3">
+    <div class="faq-item"><strong>包含随套螺丝吗？</strong><p style="font-size:13px;color:#64748b;margin-top:6px">包含 30 颗 M8 螺栓（14+16）与 2 片补强胶片。</p></div>
+    <div class="faq-item"><strong>支持 TX / MAX 吗？</strong><p style="font-size:13px;color:#64748b;margin-top:6px">支持，留言提供车系与 VIN 即可核对。</p></div>
+    <div class="faq-item"><strong>支持混装发运吗？</strong><p style="font-size:13px;color:#64748b;margin-top:6px">支持整柜及与其他易损件拼箱海运。</p></div>
+  </div></div></section>
+
+  <footer class="footer-form" id="contact">
+    <div class="container f-grid">
+      <div><h2 style="font-size:24px;margin-bottom:8px">页尾在线留言</h2><p style="color:#94a3b8">留下车型、料号与联系方式，24 小时内专员对接。</p></div>
+      <form class="f-box" onsubmit="event.preventDefault();document.getElementById('m4').hidden=false;">
+        <input type="text" required placeholder="姓名" /><input type="text" required placeholder="国家/公司" />
+        <input type="text" required placeholder="WhatsApp / 邮箱" /><input type="text" value="AZ1771100004" />
+        <textarea class="full" placeholder="需求说明"></textarea>
+        <div class="full"><button class="f-btn" type="submit">发送留言</button><span id="m4" hidden style="margin-left:12px;color:#60a5fa">已记录（演示）</span></div>
+      </form>
+    </div>
+  </footer>
+
+  <script>
+    const ITEMS = [
+      { seq:"01", code:"AZ1771210012", name:"右车门总成（右置）", qty:"1 件", pos:"右侧门框", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
+      { seq:"02", code:"AZ1771210011", name:"左车门总成（右置）", qty:"1 件", pos:"左侧门框", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/left-door.webp" },
+      { seq:"03", code:"WG1671210057", name:"左门上部铰链前总成", qty:"1 件", pos:"左门上铰链", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"07", code:"ZQ1840820", name:"六角法兰面螺栓M8", qty:"14 件", pos:"紧固位 A", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"08", code:"ZQ1840825", name:"六角法兰面螺栓M8", qty:"16 件", pos:"紧固位 B", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp" },
+      { seq:"10", code:"AZ1771180004", name:"白车身零件总成", qty:"1 件", pos:"主体壳体", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" }
+    ];
+    function pickNode(code, btn) {
+      document.querySelectorAll(".node-card").forEach(x => x.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const p = ITEMS.find(x => x.code === code);
+      document.getElementById("centerImg").src = p.img;
+      document.getElementById("centerTitle").textContent = `${p.name} · ${p.code}`;
+      document.getElementById("centerMeta").textContent = `用量：${p.qty} · 位置：${p.pos}`;
+    }
+    const mkBtn = p => `<button class="node-card" type="button" onclick="pickNode('${p.code}', this)"><img src="${p.img}" /><div><strong>${p.name}</strong><span class="mono">${p.code} · ${p.qty}</span></div></button>`;
+    document.getElementById("leftNodes").innerHTML = ITEMS.slice(0,3).map(mkBtn).join("");
+    document.getElementById("rightNodes").innerHTML = ITEMS.slice(3,6).map(mkBtn).join("");
+    document.getElementById("s4Body").innerHTML = ITEMS.map(p => `<tr><td class="mono">${p.seq}</td><td><strong>${p.name}</strong></td><td class="mono">${p.code}</td><td class="mono">${p.qty}</td><td>${p.pos}</td></tr>`).join("");
+  </script>
+</body>
+</html>

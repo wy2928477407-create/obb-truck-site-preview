@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欧百博重卡详情页 · 七版不同风格完整对比</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif; background: #f5f5f7; color: #1d1d1f; padding: 48px 24px; }
+    .wrap { width: min(1180px, 100%); margin: 0 auto; }
+    h1 { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
+    .sub { color: #6e6e73; font-size: 14.5px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .card {
+      background: #ffffff; border: 1px solid #e5e7eb; border-radius: 14px; padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between; gap: 16px; text-decoration: none; color: inherit;
+    }
+    .card:hover { border-color: #053984; }
+    .tag { display: inline-block; font-size: 12px; font-weight: 700; color: #053984; background: #eef4fc; padding: 4px 10px; border-radius: 999px; margin-bottom: 8px; }
+    .card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+    .card p { font-size: 13px; color: #475569; line-height: 1.6; }
+    .go { display: inline-flex; align-items: center; justify-content: center; height: 38px; background: #053984; color: #ffffff; font-weight: 600; font-size: 13px; border-radius: 999px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>欧百博重卡详情页 · 七版不同风格完整预览</h1>
+    <p class="sub">七版均支持“查看不同组件的具体照片与规格参数”，且均包含：规格参数、库存照片、国外客户来访、客户好评、FAQ 与页尾留言表单。<a href="https://truck-atlas-review-7c4m.vercel.app/a.html" style="color:#053984;font-weight:700;margin-left:8px">进入原首页 a.html→</a></p>
+    <div class="grid">
+      <a class="card" href="./style-apple.html">
+        <div><span class="tag">风格一 · 详细专业版</span><h2>苹果 Bento Pro 科技风</h2><p>新增顶部信息条、8大类/分类筛选、组件照片与参数弹窗、4列详细参数卡，信息更丰富。</p></div>
+        <span class="go">打开风格一</span>
+      </a>
+      <a class="card" href="./style-oem.html">
+        <div><span class="tag">风格二 · 已升级</span><h2>重卡大厂工业旗舰风</h2><p>深海蓝全幅首屏 + 硬朗方角边框表（支持点击每行组件看图与参数）+ 深色页尾表单。</p></div>
+        <span class="go">打开风格二</span>
+      </a>
+      <a class="card" href="./style-editorial.html">
+        <div><span class="tag">风格三 · 已升级</span><h2>欧洲精密工业画册风</h2><p>极简黑白灰 + 无边框工程表（支持点击每行组件看图与参数）+ 杂志级排版。</p></div>
+        <span class="go">打开风格三</span>
+      </a>
+      <a class="card" href="./style-4.html">
+        <div><span class="tag">风格四 · 新增</span><h2>中心驾驶室环绕图谱风</h2><p>借鉴 PDF 第 13 页：中心一台完整驾驶室，点击左右环绕部件卡片立即切换中间实拍与参数。</p></div>
+        <span class="go">打开风格四</span>
+      </a>
+      <a class="card" href="./style-5.html">
+        <div><span class="tag">风格五 · 新增</span><h2>双栏工程工作台风</h2><p>左侧固定组件列表 + 右侧实时大框展示对应组件照片与规格参数，效率最高。</p></div>
+        <span class="go">打开风格五</span>
+      </a>
+      <a class="card" href="./style-6.html">
+        <div><span class="tag">风格六 · 新增</span><h2>现代暗夜工业展厅风</h2><p>深炭黑 #0b0f17 展厅质感 + 亮蓝工业强调色 + 弹窗查看组件照片与参数。</p></div>
+        <span class="go">打开风格六</span>
+      </a>
+      <a class="card" href="./style-7.html" style="border-color:#053984;grid-column:1/-1">
+        <div><span class="tag">风格七 · 风格一 × 风格五 融合版</span><h2>苹果 Bento × 双栏工程工作台融合版</h2><p>保留风格一的完整首屏、分类筛选胶囊、Bento 质感与 6 大转化板块，将组件表格升级为风格五的左侧常驻清单 + 右侧实时大框照片与规格检视器，无需弹窗同屏连续对比。</p></div>
+        <span class="go">打开风格七（融合版）</span>
+      </a>
+    </div>
+  </div>
+</body>
+</html>

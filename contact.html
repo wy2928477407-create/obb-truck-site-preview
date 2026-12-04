@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>联系我们｜欧百博 OBB</title>
+  <link rel="stylesheet" href="./assets/site.css" />
+  <style>
+    .page-head { padding: 36px 0 28px; border-bottom: 1px solid var(--border); }
+    .page-head h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    .contact-cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-bottom: 36px; }
+    .c-card { background: var(--bento); border-radius: var(--radius-lg); padding: 20px; }
+    .c-card span { display: block; font-size: 12px; color: var(--muted); margin-bottom: 4px; }
+    .c-card strong { font-size: 16px; font-weight: 800; color: var(--ink); }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./a.html"><img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" /></a>
+      <nav class="nav">
+        <a href="./a.html">首页</a>
+        <a href="./cab.html">驾驶室</a>
+        <a href="./steering.html">转向系统</a>
+        <a href="./about.html">关于我们</a>
+        <a href="./news.html">新闻</a>
+        <a class="active" href="./contact.html">联系我们</a>
+      </nav>
+      <div class="header-actions"><a class="cta-pill" href="#contact-form">在线留言</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <div class="crumb"><a href="./a.html">首页</a> / <span>联系我们</span></div>
+        <h1>联系欧百博 OBB 业务团队</h1>
+        <p style="color:var(--text)">欢迎发送您的车型、VIN 车架号或 OEM 配件清单，支持英语、俄语与中文对接。</p>
+      </div>
+    </section>
+
+    <section class="sec" style="padding-bottom:20px">
+      <div class="container">
+        <div class="contact-cards">
+          <div class="c-card"><span>WhatsApp / 电话</span><strong class="mono">+86 业务对接（占位）</strong></div>
+          <div class="c-card"><span>业务邮箱</span><strong class="mono">sales@oubaibo-parts.example</strong></div>
+          <div class="c-card"><span>仓库与生产基地</span><strong>中国山东 · 25,000㎡ 厂区</strong></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-form-band" id="contact-form">
+    <div class="container">
+      <div class="form-grid">
+        <div>
+          <h2 style="font-size:28px;font-weight:800;margin-bottom:10px">在线留言表单</h2>
+          <p style="color:#334155">填写您的需求后，我们将在 24 小时内通过 WhatsApp 或邮件与您核对图号与发运安排。</p>
+          <ul class="service-pts">
+            <li><span>图号核对支持</span><strong>VIN 车架号 / OEM 料号直查</strong></li>
+            <li><span>出口包装方式</span><strong>专用钢架 / 木箱 · 支持拼柜</strong></li>
+            <li><span>对接响应时效</span><strong>24 小时内 WhatsApp / 邮件回复</strong></li>
+          </ul>
+        </div>
+        <form class="form-card" onsubmit="event.preventDefault();document.getElementById('msgContact').hidden=false;">
+          <div class="field"><label>姓名</label><input type="text" required placeholder="Alexei / John" /></div>
+          <div class="field"><label>国家 / 公司</label><input type="text" required placeholder="Company & Country" /></div>
+          <div class="field"><label>WhatsApp / 邮箱</label><input type="text" required placeholder="+7 / email@company.com" /></div>
+          <div class="field"><label>所需车型或料号</label><input type="text" placeholder="如 HOWO NX / AZ1771100004" /></div>
+          <div class="field full"><label>需求说明</label><textarea placeholder="型号、数量、左置/右置或港口"></textarea></div>
+          <div class="full" style="display:flex;align-items:center;gap:12px">
+            <button class="submit-btn" type="submit">发送留言</button>
+            <span id="msgContact" hidden style="color:#047857;font-weight:600;font-size:13px">已记录留言（静态演示）</span>
+          </div>
+        </form>
+      </div>
+      <div class="bottom-bar">
+        <span>欧百博 OBB · 重卡驾驶室与转向系统配件</span>
+        <div class="footer-links"><a href="./a.html">首页</a><a href="./cab.html">驾驶室</a><a href="./steering.html">转向系统</a><a href="./about.html">关于我们</a><a href="./news.html">新闻</a><a href="./contact.html">联系我们</a></div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

@@ -1,0 +1,76 @@
+@font-face{font-family:Archivo Banner;src:url("https://truck-atlas-review-7c4m.vercel.app/banner-assets/ArchivoBlack.ttf") format("truetype");font-style:normal;font-weight:900;font-display:swap}
+body[data-variant=a] header{margin-bottom:-76px;transition:background .22s,color .22s,box-shadow .22s}
+body[data-banner]:not(.past-banner) header{background:transparent;backdrop-filter:none;box-shadow:none}
+body[data-banner]:not(.past-banner) .navrow{border-bottom:1px solid #384c611e}
+body[data-banner-tone=dark]:not(.past-banner) header{color:#fff}
+body[data-banner-tone=dark]:not(.past-banner) .navrow{border-bottom-color:#ffffff3d}
+body[data-banner-tone=dark]:not(.past-banner) .brandmark i{background:#fff}
+body[data-banner-tone=dark]:not(.past-banner) .navrow .navlink{border-color:#ffffff77;background:#15283d59}
+body[data-banner-tone=dark]:not(.past-banner) .navlink .icon{filter:invert(1)}
+body[data-banner-tone=dark]:not(.past-banner) .trigger:is(:hover,[aria-expanded=true]){color:#fff;background:#ffffff21}
+body[data-banner] .flyout{color:var(--ink)}
+.partshero{height:100vh;height:100svh;width:100%;position:relative;isolation:isolate;overflow:hidden;scroll-margin:0}
+.banner-art{position:absolute;inset:0}
+.partshero h1{font-family:"Archivo Banner","Arial Black",Arial,sans-serif;font-weight:900;line-height:.94;letter-spacing:-.057em;transform:skewX(-9deg);transform-origin:left bottom}
+.banner-picks{position:absolute;right:5vw;bottom:24px;display:flex;align-items:center;gap:3px;border:1px solid #ffffff50;background:#0c1c2add;color:#f2f6fa;padding:4px;border-radius:24px;font-size:12px}
+.banner-picks>span{padding:0 9px 0 10px;color:#d3dee8}.banner-picks a{border-radius:22px;padding:7px 13px;font-weight:600}.banner-picks a:hover{background:#ffffff22}.banner-picks a[aria-current]{background:#fff;color:#172c41}
+body[data-banner=collection] .partshero{background:#102438;color:#fff}
+.collection-scene{position:absolute;inset:0;overflow:hidden;background:#102438}
+.collection-scene:before{content:"";position:absolute;inset:0 35% 0 0;background:url(https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp) 55% 48%/cover no-repeat;filter:saturate(.8)}
+.collection-scene:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a192e16 5%,#1024370f 24%,#102438ba 48%,#102438 66%),linear-gradient(180deg,#07152bc4 0%,transparent 28%,transparent 68%,#0717299c 100%)}
+.collection-content{position:relative;height:100%;display:flex;align-items:center;justify-content:flex-end;padding:clamp(86px,12vh,130px) 5vw clamp(72px,10vh,115px);z-index:1}
+.banner-copy{width:51%;max-width:860px}.banner-copy h1{font-size:clamp(44px,min(4.85vw,9.4vh),98px);text-shadow:0 1px 10px #0b1d2e2b}
+.banner-cn{font-size:clamp(20px,1.57vw,29px);font-weight:650;margin-top:clamp(11px,1.8vh,18px);letter-spacing:.025em}
+.banner-summary{font-size:clamp(14px,1.04vw,17px);color:#d0ddeb;line-height:1.65;margin-top:8px}
+.hex-line{display:flex;align-items:flex-start;gap:clamp(8px,1vw,18px);margin:clamp(17px,3.4vh,38px) 0 clamp(14px,2.8vh,28px)}
+.part-tile{min-width:0;width:clamp(85px,min(8.1vw,14.1vh),157px);text-align:center}
+.part-window{display:flex;align-items:center;justify-content:center;aspect-ratio:1/.97;background:#fff;clip-path:polygon(50% 0,98% 23%,98% 76%,50% 100%,2% 76%,2% 23%);transition:transform .25s,background .25s}
+.part-window img{width:73%;height:73%;object-fit:contain;mix-blend-mode:multiply}
+.part-tile:hover .part-window,.part-tile:focus-visible .part-window{transform:translateY(-4px);background:#dfecff}
+.part-title{display:block;margin-top:8px;color:#eff5fa;font-size:clamp(12px,.99vw,15px);font-weight:600}
+.hero-action{display:inline-flex;align-items:center;gap:20px;border-bottom:1px solid currentColor;padding:6px 0 7px;font-size:14px;font-weight:650}
+.hero-action span{transition:transform .2s}.hero-action:hover span{transform:translateY(2px)}
+body[data-banner=focus] .focus-field{background:linear-gradient(115deg,#f6f8f8 10%,#f1f4f5 44%,#dfe7ec 83%,#cfdae3);color:var(--ink)}
+.focus-field{position:relative;height:100%;display:grid;grid-template-columns:43% 57%;align-items:center;padding:82px 6vw 74px}
+.focus-copy{position:relative;z-index:2}
+.focus-family{display:flex;align-items:center;gap:13px;color:#4d6279;font-weight:650;font-size:14px;margin-bottom:clamp(18px,3.5vh,35px)}.focus-family span{color:#8195a6}
+.focus-copy h1{font-size:clamp(52px,min(6.4vw,12vh),116px);color:#103e85}
+.focus-copy h2{font-size:clamp(25px,2.05vw,37px);margin-top:clamp(16px,3.6vh,35px);letter-spacing:.015em}
+.focus-number{display:flex;align-items:center;gap:14px;margin-top:12px}.focus-number span{font-size:13px;color:var(--muted)}.focus-number b{font:600 15px var(--mono)}
+.focus-actions{display:flex;gap:25px;align-items:center;margin-top:clamp(19px,3.7vh,40px)}.focus-actions .hero-action{background:#18498f;color:#fff;border:none;border-radius:2px;padding:13px 19px}.focus-actions>a{font-size:13px;font-weight:650;border-bottom:1px solid #798a9c;padding:5px 0}
+.pump-stage{position:relative;height:min(71vh,750px);margin:0;display:grid;place-items:center}
+.pump-main{width:78%;height:84%;object-fit:contain;position:relative;mix-blend-mode:multiply;z-index:1}
+.pump-plate{position:absolute;top:2%;right:-3%;width:55%;height:54%;object-fit:contain;mix-blend-mode:multiply;opacity:.115}
+.pump-stage:before{content:"";width:64%;height:5%;position:absolute;bottom:6%;left:18%;border-radius:50%;background:radial-gradient(ellipse,#44597330,transparent 70%);filter:blur(5px)}
+.pump-stage figcaption{position:absolute;right:1%;bottom:0;display:flex;gap:12px;align-items:center;color:#425a73;font:11px var(--mono);letter-spacing:.03em}
+.pump-stage figcaption:before{content:"";height:1px;width:31px;background:#72869b}
+body[data-banner=focus] .banner-picks{background:#e4eaef;color:#21364c;border-color:#beccd6}
+body[data-banner=focus] .banner-picks>span{color:#4a6074}body[data-banner=focus] .banner-picks a[aria-current]{background:#174780;color:#fff}
+@media(max-height:660px) and (min-width:900px){.collection-content{padding-top:84px;padding-bottom:61px}.banner-cn{margin-top:8px}.hex-line{margin:12px 0}.part-tile{width:clamp(65px,11vh,90px)}.banner-picks{bottom:13px}.focus-field{padding-top:78px;padding-bottom:59px}}
+@media(prefers-reduced-motion:no-preference){.banner-copy,.focus-copy,.pump-main{animation:banner-enter .4s ease both}@keyframes banner-enter{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}}
+
+.banner-art{z-index:0}.banner-picks{z-index:2}
+.banner-outgoing{z-index:1;pointer-events:none}
+.wide-scene{position:absolute;inset:0;background:#0a1b2c;overflow:hidden}
+.wide-scene>img{position:absolute;top:76px;right:0;width:min(100%,calc((100svh - 134px)*1.777));height:auto;object-fit:contain;mask-image:linear-gradient(90deg,transparent,#000 5%,#000 97%,transparent),linear-gradient(180deg,transparent,#000 4%,#000 94%,transparent);mask-composite:intersect}
+.wide-shade{position:absolute;inset:0;background:linear-gradient(90deg,#0a1b2c7a 0%,#0a1b2c15 34%,transparent 46%);pointer-events:none}
+.wide-content{position:relative;height:100%;display:flex;align-items:center;padding:110px 0 135px;color:#fff;pointer-events:none}
+.wide-copy{width:36%;max-width:600px;pointer-events:auto}
+.wide-copy h1{font-size:clamp(40px,min(4.5vw,9vh),86px);line-height:1.03;letter-spacing:-.04em}
+.wide-copy .banner-cn{font-size:clamp(20px,1.6vw,28px);margin-top:24px}
+.wide-copy .banner-summary{max-width:28em;font-size:15px;line-height:1.8;margin-top:12px}
+.wide-copy .hero-action{margin-top:27px}
+.banner-picks{gap:2px}
+.banner-picks>button{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;transition:background .2s}
+.banner-picks>button:hover{background:#ffffff25}
+.banner-next svg{transform:rotate(180deg)}
+.banner-picks .banner-position{font:11px var(--mono);font-variant-numeric:tabular-nums;min-width:68px;padding:0 9px;text-align:center}
+body[data-banner=focus] .banner-picks>button:hover{background:#c8d8e6}
+@media(max-height:660px) and (min-width:900px){.wide-content{padding-top:95px;padding-bottom:80px}.wide-scene>img{top:70px;width:min(100%,calc((100svh - 120px)*1.777))}.wide-copy .banner-cn{margin-top:16px}.wide-copy .hero-action{margin-top:18px}}
+/* The visible dots sit inside larger click targets. */
+.partshero .banner-picks{left:auto;right:5vw;bottom:24px;transform:none;gap:0;padding:0;background:transparent;border:0}
+.banner-picks>button{width:30px;height:32px;padding:0;border:0;background:transparent}
+.banner-picks>button:hover{background:transparent}
+.banner-picks>button::before{content:"";width:9px;height:9px;border-radius:50%;background:#ffffff69;border:1px solid #ffffffb0;transition:background .18s}
+.banner-picks>button[aria-current]::before,.banner-picks>button:hover::before{background:white}
+.banner-picks>button:focus-visible{outline:2px solid white;outline-offset:-2px}

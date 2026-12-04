@@ -1,0 +1,154 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>风格五：双栏工程工作台风（McMaster/Cat 精密分栏）｜欧百博</title>
+  <style>
+    :root { --blue:#053984; --ink:#0f172a; --muted:#64748b; --bg:#f4f6f9; --border:#dbe2ea; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",sans-serif; color:var(--ink); background:var(--bg); font-size:14px; line-height:1.5; }
+    a { text-decoration:none; color:inherit; }
+    .mono { font-family:ui-monospace,Menlo,Consolas,monospace; font-variant-numeric:tabular-nums; }
+    .container { width:min(1280px,94%); margin:0 auto; }
+
+    .header { height:62px; background:#fff; border-bottom:1px solid var(--border); position:sticky; top:0; z-index:40; }
+    .header-inner { height:100%; display:flex; align-items:center; justify-content:space-between; }
+    .brand { display:flex; align-items:center; gap:12px; }
+    .brand img { height:25px; }
+    .brand span { font-size:13px; color:var(--muted); border-left:1px solid var(--border); padding-left:12px; }
+    .nav { display:flex; gap:18px; font-weight:600; font-size:13px; }
+
+    .wb-wrap { padding:20px 0 48px; }
+    .wb-grid { display:grid; grid-template-columns:300px minmax(0,1fr); gap:20px; align-items:start; }
+    .wb-left { background:#fff; border:1px solid var(--border); border-radius:4px; position:sticky; top:78px; overflow:hidden; }
+    .wb-left-head { background:var(--blue); color:#fff; padding:12px 14px; font-weight:700; font-size:13px; }
+    .wb-list button {
+      width:100%; text-align:left; border:none; border-bottom:1px solid #f1f5f9; background:#fff;
+      padding:10px 14px; cursor:pointer; display:flex; justify-content:space-between; align-items:center; font-size:13px;
+    }
+    .wb-list button:hover { background:#f8fafc; }
+    .wb-list button.is-active { background:#eef4fc; color:var(--blue); font-weight:700; border-left:3px solid var(--blue); }
+
+    .wb-right { display:flex; flex-direction:column; gap:18px; }
+    .wb-card { background:#fff; border:1px solid var(--border); border-radius:4px; padding:20px; }
+    .inspector { display:grid; grid-template-columns:1fr 1fr; gap:24px; align-items:center; }
+    .insp-img { height:280px; background:#f8fafc; border:1px solid var(--border); display:flex; align-items:center; justify-content:center; padding:12px; }
+    .insp-img img { max-width:100%; max-height:100%; object-fit:contain; }
+    .insp-kv div { display:flex; justify-content:space-between; padding:8px 0; border-bottom:1px solid var(--border); font-size:13px; }
+    .insp-kv span { color:var(--muted); }
+
+    .grid-3 { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .mini-card { border:1px solid var(--border); border-radius:3px; overflow:hidden; }
+    .mini-card img { width:100%; aspect-ratio:3/2; object-fit:cover; display:block; }
+    .mini-card div { padding:10px; font-size:13px; }
+    .f-grid { display:grid; grid-template-columns:1fr 1fr; gap:12px; }
+    .f-grid .full { grid-column:1/-1; }
+    .f-grid input, .f-grid textarea { width:100%; padding:9px 12px; border:1px solid var(--border); border-radius:3px; font-family:inherit; }
+    .f-btn { height:38px; padding:0 20px; background:var(--blue); color:#fff; border:none; border-radius:3px; font-weight:600; cursor:pointer; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" /><span>风格五 · 双栏工程工作台</span></a>
+      <nav class="nav">
+        <a href="#inspector">组件实拍与参数</a><a href="#stock">库存</a><a href="#visits">客户来访</a><a href="#reviews">好评</a><a href="#faq">FAQ</a><a href="#contact">留言</a><a href="./index.html" style="color:#053984">切换方案</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wb-wrap">
+    <div class="container wb-grid">
+      <aside class="wb-left">
+        <div class="wb-left-head">AZ1771100004 组件列表（点击查看）</div>
+        <div class="wb-list" id="wbList"></div>
+      </aside>
+
+      <div class="wb-right">
+        <section class="wb-card" id="inspector">
+          <div class="inspector">
+            <div class="insp-img"><img id="wImg" src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" alt="" /></div>
+            <div>
+              <span class="mono" id="wSeq" style="font-size:12px;color:#053984;font-weight:700">ITEM 01</span>
+              <h1 id="wName" style="font-size:22px;margin:6px 0 14px">右车门总成（右置）</h1>
+              <div class="insp-kv">
+                <div><span>OEM 料号</span><strong class="mono" id="wCode">AZ1771210012</strong></div>
+                <div><span>每套用量</span><strong class="mono" id="wQty">1 件</strong></div>
+                <div><span>安装位置</span><strong id="wPos">右侧门框</strong></div>
+                <div><span>照片属性</span><strong id="wTag">单件实物</strong></div>
+                <div><span>所属总成</span><strong class="mono">AZ1771100004</strong></div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <section class="wb-card" id="stock"><h2 style="font-size:17px;margin-bottom:12px">库存照片板块</h2><div class="grid-3">
+          <div class="mini-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/storage.jpg" /><div><strong>标准货架存储</strong></div></div>
+          <div class="mini-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/picking.jpg" /><div><strong>按单分拣出库</strong></div></div>
+          <div class="mini-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" /><div><strong>出口装柜发运</strong></div></div>
+        </div></section>
+
+        <section class="wb-card" id="visits"><h2 style="font-size:17px;margin-bottom:12px">国外客户来访照片板块</h2><div class="grid-3">
+          <div class="mini-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/checking.jpg" /><div><strong>海外采购验货</strong></div></div>
+          <div class="mini-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/forklift.jpg" /><div><strong>仓储区考察</strong></div></div>
+          <div class="mini-card"><img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" /><div><strong>出货前实车验收</strong></div></div>
+        </div></section>
+
+        <section class="wb-card" id="reviews"><h2 style="font-size:17px;margin-bottom:12px">客户好评截图板块（示例）</h2><div class="grid-3">
+          <div style="background:#f8fafc;padding:12px;border:1px solid var(--border)"><p style="font-size:13px">“点左边零件立刻看图和料号，核对效率极高。”</p><strong style="font-size:12px;color:#053984">东南亚车队采购</strong></div>
+          <div style="background:#f8fafc;padding:12px;border:1px solid var(--border)"><p style="font-size:13px">“螺栓按位置归类清楚，到货零漏件。”</p><strong style="font-size:12px;color:#053984">非洲重卡经销商</strong></div>
+          <div style="background:#f8fafc;padding:12px;border:1px solid var(--border)"><p style="font-size:13px">“钢架包装稳妥，漆面完好。”</p><strong style="font-size:12px;color:#053984">中亚服务站</strong></div>
+        </div></section>
+
+        <section class="wb-card" id="faq"><h2 style="font-size:17px;margin-bottom:12px">FAQ 常见问题</h2><div class="grid-3">
+          <div style="font-size:13px"><strong>含随套螺丝吗？</strong><p style="color:#64748b;margin-top:4px">包含 30 颗 M8 螺栓与 2 片胶片。</p></div>
+          <div style="font-size:13px"><strong>支持 TX / MAX 吗？</strong><p style="color:#64748b;margin-top:4px">支持，留言提供车系与 VIN 即可。</p></div>
+          <div style="font-size:13px"><strong>海运如何打包？</strong><p style="color:#64748b;margin-top:4px">专用钢架或木箱固定发运。</p></div>
+        </div></section>
+
+        <footer class="wb-card" id="contact">
+          <h2 style="font-size:17px;margin-bottom:12px">页尾在线留言表单</h2>
+          <form class="f-grid" onsubmit="event.preventDefault();document.getElementById('m5').hidden=false;">
+            <input type="text" required placeholder="姓名" /><input type="text" required placeholder="国家/公司" />
+            <input type="text" required placeholder="WhatsApp / 邮箱" /><input type="text" value="AZ1771100004" />
+            <textarea class="full" placeholder="需求说明"></textarea>
+            <div class="full"><button class="f-btn" type="submit">发送留言</button><span id="m5" hidden style="margin-left:10px;color:#053984;font-size:13px">已记录（演示）</span></div>
+          </form>
+        </footer>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const WPARTS = [
+      { seq:"01", code:"AZ1771210012", name:"右车门总成（右置）", qty:"1 件", pos:"右侧门框", tag:"单件实物", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
+      { seq:"02", code:"AZ1771210011", name:"左车门总成（右置）", qty:"1 件", pos:"左侧门框", tag:"单件实物", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/left-door.webp" },
+      { seq:"03", code:"WG1671210057", name:"左门上部铰链前总成", qty:"1 件", pos:"左门上安装位", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"04", code:"WG1671210058", name:"右门上部铰链前总成", qty:"1 件", pos:"右门上安装位", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"05", code:"WG1671210059", name:"左门下部铰链前总成", qty:"1 件", pos:"左门下安装位", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"06", code:"WG1671210060", name:"右门下部铰链前总成", qty:"1 件", pos:"右门下安装位", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"07", code:"ZQ1840820", name:"六角法兰面螺栓M8", qty:"14 件", pos:"紧固位 A", tag:"单件实物", img:"./assets/parts-hinge-bolts.jpg" },
+      { seq:"08", code:"ZQ1840825", name:"六角法兰面螺栓M8", qty:"16 件", pos:"紧固位 B", tag:"车门内侧实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp" },
+      { seq:"09", code:"WG1671210139", name:"车门补强胶片", qty:"2 件", pos:"门内侧补强位", tag:"车门内侧实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp" },
+      { seq:"10", code:"AZ1771180004", name:"白车身零件总成", qty:"1 件", pos:"主体壳体", tag:"白车身实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" }
+    ];
+    function selectW(code, btn) {
+      document.querySelectorAll("#wbList button").forEach(x => x.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      const p = WPARTS.find(x => x.code === code);
+      document.getElementById("wImg").src = p.img;
+      document.getElementById("wSeq").textContent = `ITEM ${p.seq}`;
+      document.getElementById("wName").textContent = p.name;
+      document.getElementById("wCode").textContent = p.code;
+      document.getElementById("wQty").textContent = p.qty;
+      document.getElementById("wPos").textContent = p.pos;
+      document.getElementById("wTag").textContent = p.tag;
+    }
+    document.getElementById("wbList").innerHTML = WPARTS.map((p,i) => `
+      <button type="button" class="${i===0?'is-active':''}" onclick="selectW('${p.code}', this)">
+        <span>${p.seq} · ${p.name}</span><span class="mono" style="font-size:11.5px;color:#64748b">${p.qty}</span>
+      </button>`).join("");
+  </script>
+</body>
+</html>

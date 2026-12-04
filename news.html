@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>新闻与技术指南｜欧百博 OBB</title>
+  <link rel="stylesheet" href="./assets/site.css" />
+  <style>
+    .page-head { padding: 36px 0 28px; border-bottom: 1px solid var(--border); }
+    .page-head h1 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
+    .news-card {
+      background: var(--bento); border-radius: var(--radius-lg); overflow: hidden; display: flex; flex-direction: column;
+      cursor: pointer; border: 1px solid transparent; transition: border-color 0.18s ease, transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .news-card:hover { border-color: var(--primary); transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .news-card img { width: 100%; aspect-ratio: 16/10; object-fit: cover; display: block; }
+    .news-body { padding: 18px 20px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .news-date { font-size: 12px; color: var(--muted); }
+    .news-body h2 { font-size: 17px; font-weight: 800; line-height: 1.35; }
+    .news-body p { font-size: 13.5px; color: var(--text); }
+    .news-more { font-size: 13px; font-weight: 700; color: var(--primary); margin-top: auto; padding-top: 6px; }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a class="brand" href="./a.html"><img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" /></a>
+      <nav class="nav">
+        <a href="./a.html">首页</a>
+        <a href="./cab.html">驾驶室</a>
+        <a href="./steering.html">转向系统</a>
+        <a href="./about.html">关于我们</a>
+        <a class="active" href="./news.html">新闻</a>
+        <a href="./contact.html">联系我们</a>
+      </nav>
+      <div class="header-actions"><a class="cta-pill" href="./contact.html">在线留言</a></div>
+    </div>
+  </header>
+
+  <main>
+    <section class="page-head">
+      <div class="container">
+        <div class="crumb"><a href="./a.html">首页</a> / <span>新闻</span></div>
+        <h1>出货动态与配件选型指南</h1>
+        <p style="color:var(--text)">分享驾驶室出口打包规范、OEM 料号核对方法与海外客户发运记录，点击任意文章卡片可查看全文。</p>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="container">
+        <div class="grid-3">
+          <article class="news-card" data-idx="0">
+            <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" alt="HOWO NX 驾驶室装柜发运" />
+            <div class="news-body">
+              <span class="news-date mono">2026-11-28 · 发运记录</span>
+              <h2>HOWO NX 右置驾驶室整柜发往东南亚港口</h2>
+              <p>本批次严格按 TT004360 清单核对左右车门、四处铰链与 30 颗 M8 法兰面螺栓，采用专用防震铁架装柜。</p>
+              <span class="news-more">阅读全文 →</span>
+            </div>
+          </article>
+          <article class="news-card" data-idx="1">
+            <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp" alt="螺栓规格区分" />
+            <div class="news-body">
+              <span class="news-date mono">2026-11-15 · 技术指南</span>
+              <h2>如何区分 ZQ1840820 与 ZQ1840825 车门螺栓</h2>
+              <p>两款虽同为 M8 法兰面螺栓，但长度与安装位不同：0820 用量 14 件，0825 加长段用量 16 件，配货时按独立料号袋装。</p>
+              <span class="news-more">阅读全文 →</span>
+            </div>
+          </article>
+          <article class="news-card" data-idx="2">
+            <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/checking.jpg" alt="海外客户验厂" />
+            <div class="news-body">
+              <span class="news-date mono">2026-11-03 · 客户来访</span>
+              <h2>非洲矿区车队采购代表来访核对全年备件清单</h2>
+              <p>现场确认 HOWO NX/TX 驾驶室易损件及转向球头常备库存方案，并敲定木箱防潮包装标准。</p>
+              <span class="news-more">阅读全文 →</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer-form-band">
+    <div class="container">
+      <div class="bottom-bar" style="margin-top:0;border-top:none;padding-top:0">
+        <span>欧百博 OBB · 重卡驾驶室与转向系统配件</span>
+        <div class="footer-links"><a href="./a.html">首页</a><a href="./cab.html">驾驶室</a><a href="./steering.html">转向系统</a><a href="./about.html">关于我们</a><a href="./news.html">新闻</a><a href="./contact.html">联系我们</a></div>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="newsModal" hidden role="dialog" aria-modal="true">
+    <div class="lightbox-inner" style="max-width:720px;padding:24px">
+      <div class="lightbox-head">
+        <strong id="nmTitle" style="font-size:18px"></strong>
+        <button class="lightbox-close" id="nmClose" type="button">关闭</button>
+      </div>
+      <div id="nmDate" class="mono" style="font-size:12px;color:var(--muted);margin-bottom:12px"></div>
+      <img id="nmImg" src="" alt="" style="width:100%;max-height:280px;object-fit:cover;border-radius:12px;margin-bottom:14px" />
+      <p id="nmBody" style="font-size:14.5px;line-height:1.7;color:var(--text)"></p>
+    </div>
+  </div>
+
+  <script>
+    const ARTICLES = [
+      { date:"2026-11-28 · 发运记录", title:"HOWO NX 右置驾驶室整柜发往东南亚港口", img:"https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg", body:"本批次发往东南亚的 HOWO NX（H76L/H77L 右置）驾驶室本体带车门总成（AZ1771100004），出库前严格按 TT004360 原厂 BOM 清单逐项扫码核对：包含左右车门总成、4 处门铰链、30 颗 M8 法兰面螺栓及 2 片补强胶片。大件总成采用专用防震钢架与护角固定，确保海运到港后门缝与漆面完好。" },
+      { date:"2026-11-15 · 技术指南", title:"如何区分 ZQ1840820 与 ZQ1840825 车门螺栓", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", body:"在 AZ1771100004 驾驶室本体带车门总成中，紧固车门与铰链使用了两种不同长度的 M8 六角法兰面螺栓：ZQ1840820（每套 14 颗）用于常规厚度的安装位，ZQ1840825（每套 16 颗）用于车门内侧加厚安装位。欧百博在分拣打包时会按独立料号密封袋装并粘贴条码，避免维修装配时混用。" },
+      { date:"2026-11-03 · 客户来访", title:"非洲矿区车队采购代表来访核对全年备件清单", img:"https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/checking.jpg", body:"非洲矿区重卡车队采购负责人来访欧百博 6,000㎡ 配件仓储区，现场抽检了 HOWO NX/TX 驾驶室车门铰链、后视镜支架及转向系统球头拉杆等高频易损件，并确认了防潮木箱包装与拼柜发运方案。" }
+    ];
+    document.querySelectorAll(".news-card").forEach(card => {
+      card.addEventListener("click", () => {
+        const a = ARTICLES[Number(card.dataset.idx)];
+        document.getElementById("nmTitle").textContent = a.title;
+        document.getElementById("nmDate").textContent = a.date;
+        document.getElementById("nmImg").src = a.img;
+        document.getElementById("nmBody").textContent = a.body;
+        document.getElementById("newsModal").hidden = false;
+      });
+    });
+    document.getElementById("nmClose").onclick = () => document.getElementById("newsModal").hidden = true;
+    document.getElementById("newsModal").onclick = e => { if (e.target.id === "newsModal") e.target.hidden = true; };
+  </script>
+</body>
+</html>

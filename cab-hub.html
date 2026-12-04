@@ -1,0 +1,1466 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>驾驶室全系统产品目录 · HOWO NX｜欧百博重卡配件</title>
+  <style>
+    :root {
+      --primary: #053984;
+      --primary-dark: #032659;
+      --primary-soft: #eef4fc;
+      --ink: #1d1d1f;
+      --text: #334155;
+      --muted: #6e6e73;
+      --bg: #ffffff;
+      --bento: #f5f5f7;
+      --border: #e5e7eb;
+      --border-strong: #d2d2d7;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+      color: var(--ink);
+      background: var(--bg);
+      font-size: 14.5px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    ::selection {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--primary);
+      outline-offset: 2px;
+    }
+
+    .mono {
+      font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .container {
+      width: min(1240px, 92%);
+      margin: 0 auto;
+    }
+
+    /* 顶部极简信息条 */
+    .top-bar {
+      background: #0b1220;
+      color: #94a3b8;
+      font-size: 12px;
+      height: 34px;
+      display: flex;
+      align-items: center;
+    }
+
+    .top-bar-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .top-left,
+    .top-right {
+      display: flex;
+      gap: 18px;
+      align-items: center;
+    }
+
+    .top-left strong {
+      color: #e2e8f0;
+      font-weight: 600;
+    }
+
+    .top-code {
+      border-left: 1px solid #334155;
+      padding-left: 14px;
+      color: #93c5fd;
+      font-weight: 600;
+    }
+
+    /* 磨砂白色导航 */
+    .site-header {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: saturate(180%) blur(16px);
+      height: 66px;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 40;
+    }
+
+    .header-inner {
+      height: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 24px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand img {
+      height: 26px;
+      width: auto;
+      display: block;
+    }
+
+    .brand-label {
+      padding-left: 12px;
+      border-left: 1px solid var(--border);
+      line-height: 1.15;
+    }
+
+    .brand-label strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--primary);
+    }
+
+    .brand-label span {
+      display: block;
+      font-size: 10.5px;
+      color: var(--muted);
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 8px;
+    }
+
+    .nav-links a {
+      padding: 7px 14px;
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--text);
+      border-radius: 999px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.is-active {
+      background: var(--primary-soft);
+      color: var(--primary);
+    }
+
+    .nav-pill-cta {
+      display: inline-flex;
+      align-items: center;
+      height: 36px;
+      padding: 0 18px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 13px;
+      font-weight: 600;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+
+    .nav-pill-cta:hover {
+      background: var(--primary-dark);
+    }
+
+    /* 首屏：驾驶室全系统 Bento 概览 */
+    .hero-section {
+      padding: 22px 0 48px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .breadcrumb {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 12.5px;
+      color: var(--muted);
+      margin-bottom: 18px;
+    }
+
+    .breadcrumb strong {
+      color: var(--ink);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.04fr) minmax(0, 0.96fr);
+      gap: 36px;
+      align-items: center;
+    }
+
+    .stage-wrap {
+      background: var(--bento);
+      border-radius: 18px;
+      padding: 14px;
+    }
+
+    .stage-box {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      border-radius: 12px;
+      overflow: hidden;
+      background: #ffffff;
+    }
+
+    .stage-box img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .stage-zoom {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      height: 30px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 999px;
+      background: rgba(29, 29, 31, 0.78);
+      color: #ffffff;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .stage-zoom:hover {
+      background: var(--primary);
+    }
+
+    .thumb-strip {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .thumb-btn {
+      border: 2px solid transparent;
+      border-radius: 10px;
+      overflow: hidden;
+      background: #ffffff;
+      padding: 0;
+      cursor: pointer;
+      aspect-ratio: 16 / 10;
+    }
+
+    .thumb-btn img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .thumb-btn.is-active {
+      border-color: var(--primary);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--primary);
+      margin-bottom: 8px;
+    }
+
+    .hero-info h1 {
+      font-size: 34px;
+      font-weight: 800;
+      letter-spacing: -0.025em;
+      line-height: 1.15;
+      margin-bottom: 10px;
+    }
+
+    .hero-sub {
+      font-size: 14.5px;
+      color: var(--text);
+      margin-bottom: 20px;
+    }
+
+    .bento-specs {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .bento-tile {
+      background: var(--bento);
+      border-radius: 12px;
+      padding: 12px 15px;
+    }
+
+    .bento-tile span {
+      display: block;
+      font-size: 11.5px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .bento-tile strong {
+      display: block;
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .hero-cta-row {
+      display: flex;
+      gap: 12px;
+    }
+
+    .btn-pill-primary,
+    .btn-pill-outline {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      height: 42px;
+      padding: 0 22px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 600;
+    }
+
+    .btn-pill-primary {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .btn-pill-primary:hover {
+      background: var(--primary-dark);
+    }
+
+    .btn-pill-outline {
+      background: #ffffff;
+      color: var(--ink);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-pill-outline:hover {
+      border-color: var(--primary);
+      color: var(--primary);
+    }
+
+    /* 核心工作区：驾驶室 8 大系统聚合中心 */
+    .hub-section {
+      padding: 48px 0 56px;
+    }
+
+    .hub-top-bar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      margin-bottom: 22px;
+    }
+
+    .hub-top-bar h2 {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .hub-top-bar p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    .hub-controls {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .series-switch {
+      display: flex;
+      background: var(--bento);
+      padding: 4px;
+      border-radius: 999px;
+      gap: 4px;
+    }
+
+    .series-btn {
+      border: none;
+      background: transparent;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .series-btn.is-active {
+      background: #ffffff;
+      color: var(--primary);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    .global-search {
+      height: 38px;
+      width: 260px;
+      padding: 0 16px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      font-size: 13px;
+      font-family: inherit;
+    }
+
+    .hub-layout {
+      display: grid;
+      grid-template-columns: 288px minmax(0, 1fr);
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* 左侧 8 大系统导航 */
+    .sys-sidebar {
+      background: var(--bento);
+      border-radius: 16px;
+      padding: 12px;
+      position: sticky;
+      top: 84px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .sys-item {
+      width: 100%;
+      text-align: left;
+      border: none;
+      background: transparent;
+      border-radius: 10px;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      transition: background-color 0.15s ease;
+    }
+
+    .sys-item:hover {
+      background: rgba(255, 255, 255, 0.7);
+    }
+
+    .sys-item.is-active {
+      background: #ffffff;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06);
+    }
+
+    .sys-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .sys-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      background: #e2e8f0;
+      color: var(--text);
+      font-size: 11.5px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .sys-item.is-active .sys-num {
+      background: var(--primary);
+      color: #ffffff;
+    }
+
+    .sys-name {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--ink);
+      display: block;
+    }
+
+    .sys-sub {
+      font-size: 11.5px;
+      color: var(--muted);
+      display: block;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 175px;
+    }
+
+    .sys-count {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    /* 右侧系统详情工作区 */
+    .sys-stage {
+      background: var(--bento);
+      border-radius: 18px;
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .sys-header-card {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 20px 22px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    .sys-header-card h3 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .sys-header-card p {
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+
+    .sys-mpn-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bento);
+      padding: 8px 14px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .sys-mpn-box strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .copy-pill {
+      border: none;
+      background: #ffffff;
+      color: var(--primary);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+
+    .copy-pill:hover {
+      background: var(--primary-soft);
+    }
+
+    /* 分组零件块（彻底解决螺丝散落问题：按安装归属分组） */
+    .group-card {
+      background: #ffffff;
+      border-radius: 12px;
+      overflow: hidden;
+    }
+
+    .group-head {
+      padding: 13px 18px;
+      background: #fafafa;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .group-head strong {
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .group-head span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .group-table {
+      width: 100%;
+      border-collapse: collapse;
+    }
+
+    .group-table th {
+      text-align: left;
+      padding: 10px 16px;
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-table td {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+    }
+
+    .group-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .group-table tbody tr:hover td {
+      background: #f9fafb;
+    }
+
+    .row-thumb {
+      width: 48px;
+      height: 38px;
+      border-radius: 8px;
+      background: var(--bento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .row-thumb img {
+      width: 100%;
+      height: 100%;
+      object-fit: contain;
+    }
+
+    .part-link {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .part-link:hover {
+      color: var(--primary);
+      text-decoration: underline;
+    }
+
+    .code-pill {
+      border: none;
+      background: var(--primary-soft);
+      color: var(--primary);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .row-ops {
+      display: inline-flex;
+      gap: 12px;
+      font-size: 12.5px;
+    }
+
+    .row-ops button {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .row-ops a {
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    /* 搜索结果提示 */
+    .search-banner {
+      background: var(--primary-soft);
+      border-radius: 10px;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--primary);
+      font-weight: 600;
+    }
+
+    .search-banner button {
+      border: none;
+      background: #ffffff;
+      color: var(--primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .pending-box {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 28px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .pending-box strong {
+      display: block;
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    /* 底部仓储与资质 */
+    .footer-band {
+      padding: 44px 0 56px;
+      border-top: 1px solid var(--border);
+    }
+
+    .footer-band h2 {
+      font-size: 22px;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+
+    .warehouse-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 16px;
+    }
+
+    .w-tile {
+      background: var(--bento);
+      border-radius: 14px;
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .w-tile img {
+      width: 100%;
+      aspect-ratio: 3 / 2;
+      object-fit: cover;
+      display: block;
+    }
+
+    .w-tile div {
+      padding: 10px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .cert-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .cert-tile {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--bento);
+      border-radius: 12px;
+    }
+
+    .cert-tile:hover {
+      background: var(--primary-soft);
+    }
+
+    .cert-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .cert-pill {
+      padding: 3px 10px;
+      background: var(--ink);
+      color: #ffffff;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+    }
+
+    .site-footer {
+      background: var(--bento);
+      border-top: 1px solid var(--border);
+      padding: 24px 0;
+      font-size: 13px;
+      color: var(--muted);
+    }
+
+    .footer-inner {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+    }
+
+    /* 灯箱 */
+    .lightbox[hidden] {
+      display: none;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 60;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+    }
+
+    .lightbox-backdrop {
+      position: absolute;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.78);
+      backdrop-filter: blur(6px);
+    }
+
+    .lightbox-panel {
+      position: relative;
+      width: min(860px, 100%);
+      max-height: 90vh;
+      background: #ffffff;
+      border-radius: 16px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .lightbox-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .lightbox-head span {
+      margin-left: 10px;
+      font-size: 12.5px;
+      color: var(--muted);
+    }
+
+    .lightbox-close {
+      height: 30px;
+      padding: 0 14px;
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      background: #ffffff;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+
+    .lightbox-media {
+      padding: 18px;
+      background: var(--bento);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .lightbox-media img {
+      max-width: 100%;
+      max-height: 70vh;
+      object-fit: contain;
+      border-radius: 8px;
+    }
+  </style>
+</head>
+<body>
+  <div class="top-bar" id="top">
+    <div class="container top-bar-inner">
+      <div class="top-left">
+        <span>重卡驾驶室全系统聚合页</span>
+        <span>清单 <strong class="mono">TT004360</strong></span>
+        <span>平台 <strong>HOWO NX · WD615（RHD）</strong></span>
+      </div>
+      <div class="top-right">
+        <a href="./index.html">返回方案对比</a>
+        <span class="top-code mono">8 大驾驶室系统</span>
+      </div>
+    </div>
+  </div>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="https://truck-atlas-review-7c4m.vercel.app/a.html">
+        <img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博" />
+        <div class="brand-label">
+          <strong>欧百博驾驶室系统目录</strong>
+          <span>CAB SYSTEM ALL-IN-ONE HUB</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" aria-label="主导航">
+        <a href="https://truck-atlas-review-7c4m.vercel.app/a.html">首页</a>
+        <a class="is-active" href="#cab-hub">8 大驾驶室系统</a>
+        <a href="https://truck-atlas-review-7c4m.vercel.app/single-parts/index.html">单品目录</a>
+        <a href="#stock">仓储与资质</a>
+      </nav>
+
+      <a class="nav-pill-cta" href="https://truck-atlas-review-7c4m.vercel.app/AZ1771100004-parts.csv" target="_blank" rel="noopener">下载 BOM 清单 (CSV)</a>
+    </div>
+  </header>
+
+  <main>
+    <!-- 首屏：驾驶室全系统概览 -->
+    <section class="hero-section">
+      <div class="container">
+        <div class="breadcrumb">
+          <a href="https://truck-atlas-review-7c4m.vercel.app/a.html">首页</a>
+          <span>/</span>
+          <strong>驾驶室全系统聚合目录</strong>
+        </div>
+
+        <div class="hero-grid">
+          <div class="stage-wrap">
+            <div class="stage-box">
+              <img id="stageImg" src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200" alt="重卡驾驶室总成展示" />
+              <button class="stage-zoom" id="openStageZoom" type="button">查看大图</button>
+            </div>
+            <div class="thumb-strip">
+              <button class="thumb-btn is-active" type="button" data-src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=1200" data-alt="重卡驾驶室总成展示">
+                <img src="https://commons.wikimedia.org/wiki/Special:FilePath/Sinotruk_Howo_T7H_500_-_Front_and_left_side_IAA_2018.jpg?width=400" alt="展台外观" />
+              </button>
+              <button class="thumb-btn" type="button" data-src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" data-alt="白色 HOWO NX 驾驶室 · 完整车头">
+                <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" alt="NX 实拍" />
+              </button>
+              <button class="thumb-btn" type="button" data-src="./assets/parts-hinge-bolts.jpg" data-alt="精密铰链与随套 M8 螺栓">
+                <img src="./assets/parts-hinge-bolts.jpg" alt="铰链螺栓" />
+              </button>
+              <button class="thumb-btn" type="button" data-src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" data-alt="白色 HOWO NX 白车身后侧">
+                <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" alt="白车身" />
+              </button>
+            </div>
+          </div>
+
+          <div class="hero-info">
+            <div class="hero-kicker mono">CAB SYSTEM HUB · HOWO NX / TX / MAX</div>
+            <h1>驾驶室全系统与总成目录</h1>
+            <p class="hero-sub">将驾驶室 8 大系统与下属总成、车门、铰链及各位置随套螺栓聚合在同一页面，按安装位置归类，避免零散零件拆页造成采购查找混乱。</p>
+
+            <div class="bento-specs">
+              <div class="bento-tile">
+                <span>主推完整总成</span>
+                <strong class="mono">AZ1771100004（驾驶室本体带车门）</strong>
+              </div>
+              <div class="bento-tile">
+                <span>驾驶室系统划分</span>
+                <strong>8 大总成系统（01–08）</strong>
+              </div>
+              <div class="bento-tile">
+                <span>当前清单车型</span>
+                <strong>HOWO NX · WD615（H76L/H77L 右置）</strong>
+              </div>
+              <div class="bento-tile">
+                <span>上级涂漆驾驶室</span>
+                <strong class="mono">AC16710.10613</strong>
+              </div>
+            </div>
+
+            <div class="hero-cta-row">
+              <a class="btn-pill-primary" href="#cab-hub">按 8 大系统查找零件</a>
+              <a class="btn-pill-outline" href="https://truck-atlas-review-7c4m.vercel.app/single-parts/index.html">10 项单品独立页</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 核心：驾驶室 8 大系统聚合工作区 -->
+    <section class="hub-section" id="cab-hub">
+      <div class="container">
+        <div class="hub-top-bar">
+          <div>
+            <h2>驾驶室 8 大系统与零件归属</h2>
+            <p>所有螺栓与辅件均归入对应系统及总成位置下，不再单独散落；支持跨系统直接搜名称或料号。</p>
+          </div>
+          <div class="hub-controls">
+            <div class="series-switch" role="tablist" aria-label="选择重卡车系">
+              <button class="series-btn is-active" type="button" data-series="nx">HOWO NX</button>
+              <button class="series-btn" type="button" data-series="tx">HOWO TX</button>
+              <button class="series-btn" type="button" data-series="max">HOWO MAX</button>
+            </div>
+            <input id="globalSearch" class="global-search" type="search" placeholder="全系统搜索零件或料号（如 M8）" aria-label="全系统搜索零件或料号" />
+          </div>
+        </div>
+
+        <div class="hub-layout">
+          <aside class="sys-sidebar" id="sysSidebar" aria-label="驾驶室 8 大系统"></aside>
+          <div class="sys-stage" id="sysStage"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 仓储发运与资质 -->
+    <section class="footer-band" id="stock">
+      <div class="container">
+        <h2>仓储发运与体系资质</h2>
+        <div class="warehouse-grid">
+          <div class="w-tile" data-zoom-src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/storage.jpg" data-zoom-title="标准货架存储">
+            <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/storage.jpg" alt="标准货架存储" loading="lazy" />
+            <div>标准货架存储</div>
+          </div>
+          <div class="w-tile" data-zoom-src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/picking.jpg" data-zoom-title="按单分拣出库">
+            <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/picking.jpg" alt="按单分拣出库" loading="lazy" />
+            <div>按单分拣出库</div>
+          </div>
+          <div class="w-tile" data-zoom-src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" data-zoom-title="装车发运">
+            <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" alt="装车发运" loading="lazy" />
+            <div>装车发运</div>
+          </div>
+        </div>
+
+        <div class="cert-row">
+          <a class="cert-tile" href="https://truck-atlas-review-7c4m.vercel.app/docs/tqcsi-iso-9001-sample.pdf" target="_blank" rel="noopener">
+            <div class="cert-left">
+              <span class="cert-pill">ISO 9001</span>
+              <strong>质量管理体系证书样本（TQCSI）</strong>
+            </div>
+            <span style="color:#053984;font-weight:600">查看 PDF</span>
+          </a>
+          <a class="cert-tile" href="https://truck-atlas-review-7c4m.vercel.app/docs/tqcsi-iso-14001-sample.pdf" target="_blank" rel="noopener">
+            <div class="cert-left">
+              <span class="cert-pill">ISO 14001</span>
+              <strong>环境管理体系证书样本（TQCSI）</strong>
+            </div>
+            <span style="color:#053984;font-weight:600">查看 PDF</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>欧百博 · 驾驶室全系统聚合产品页（HOWO NX / TX / MAX）</span>
+      <div class="footer-links">
+        <a href="https://truck-atlas-review-7c4m.vercel.app/a.html">原版首页</a>
+        <a href="./index.html">方案对比</a>
+        <a href="#top">返回顶部</a>
+      </div>
+    </div>
+  </footer>
+
+  <div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="lightbox-backdrop" id="lightboxBackdrop"></div>
+    <div class="lightbox-panel">
+      <div class="lightbox-head">
+        <div>
+          <strong id="lightboxTitle">图片预览</strong>
+          <span class="mono" id="lightboxSub"></span>
+        </div>
+        <button class="lightbox-close" id="lightboxClose" type="button">关闭</button>
+      </div>
+      <div class="lightbox-media">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const SYSTEMS = [
+      {
+        id: "01",
+        name: "驾驶室本体",
+        en: "Cab Structure",
+        leadCode: "AZ1771100004",
+        summary: "涵盖涂漆驾驶室本体（AC16710.10613）与带车门驾驶室本体（AZ1771100004），所有车门、铰链及随套 M8 螺栓统一归属在本系统下。",
+        groups: [
+          {
+            title: "核心结构件（车门与白车身）",
+            note: "主结构总成 · 单件或白车身实拍",
+            items: [
+              { seq:"01", name:"右车门总成（右置）", code:"AZ1771210012", qty:"1 件", tag:"单件实物", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771210012.html" },
+              { seq:"02", name:"左车门总成（右置）", code:"AZ1771210011", qty:"1 件", tag:"单件实物", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/left-door.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771210011.html" },
+              { seq:"10", name:"白车身零件总成（右置）", code:"AZ1771180004", qty:"1 件", tag:"白车身后侧实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/az1771180004.html" }
+            ]
+          },
+          {
+            title: "门铰链总成（左上 / 右上 / 左下 / 右下）",
+            note: "售后常用件 · 四款共用组照，按完整料号区分安装侧",
+            items: [
+              { seq:"03", name:"左门上部铰链前总成", code:"WG1671210057", qty:"1 件", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210057.html" },
+              { seq:"04", name:"右门上部铰链前总成", code:"WG1671210058", qty:"1 件", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210058.html" },
+              { seq:"05", name:"左门下部铰链前总成", code:"WG1671210059", qty:"1 件", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210059.html" },
+              { seq:"06", name:"右门下部铰链前总成", code:"WG1671210060", qty:"1 件", tag:"铰链组照", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210060.html" }
+            ]
+          },
+          {
+            title: "本总成随套紧固件与补强件（不单独拆页）",
+            note: "仅用于 AZ1771100004 驾驶室本体安装位，按完整料号区分数量",
+            items: [
+              { seq:"07", name:"六角法兰面螺栓M8（位置 A）", code:"ZQ1840820", qty:"14 件", tag:"单件实物", img:"./assets/parts-hinge-bolts.jpg", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/zq1840820.html" },
+              { seq:"08", name:"六角法兰面螺栓M8（位置 B）", code:"ZQ1840825", qty:"16 件", tag:"车门内侧实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/zq1840825.html" },
+              { seq:"09", name:"车门补强胶片", code:"WG1671210139", qty:"2 件", tag:"车门内侧实拍", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/single-parts/wg1671210139.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "02",
+        name: "车门与附件",
+        en: "Doors & Fittings",
+        leadCode: "AC16733.10104",
+        summary: "覆盖车门玻璃机构、玻璃升降器、门锁及对应紧固附件。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"车门玻璃机构", code:"AC16733.10104", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "03",
+        name: "风窗与雨刮",
+        en: "Glazing & Wipers",
+        leadCode: "AC1600710000004",
+        summary: "覆盖前风窗玻璃、外遮阳板、雨刮机构及风窗清洗器总成。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"前风窗玻璃", code:"AC1600710000004", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "04",
+        name: "后视镜",
+        en: "Rear-view Mirrors",
+        leadCode: "YC16777.10601",
+        summary: "覆盖外后视镜、左右后视镜总成、广角镜及支架紧固件。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"外后视镜总成", code:"YC16777.10601", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "05",
+        name: "车身外饰",
+        en: "Exterior Trim",
+        leadCode: "AC95259300183",
+        summary: "覆盖前保险杠、登车踏板、轮罩、前面罩及车辆标识。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"前保险杠", code:"AC95259300183", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "06",
+        name: "仪表台与空调",
+        en: "Dashboard & HVAC",
+        leadCode: "YC17716-000001",
+        summary: "覆盖主仪表台、空调风道、暖风及驾驶室空调系统总成。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"仪表台总成", code:"YC17716-000001", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "07",
+        name: "座椅与内饰",
+        en: "Seats & Interior",
+        leadCode: "YC16751-000010",
+        summary: "覆盖主副驾驶座椅、卧铺、地板、顶棚内衬及随车安全附件。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"驾驶室座椅总成", code:"YC16751-000010", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/door-interior.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "08",
+        name: "悬置与举升",
+        en: "Mounts & Tilt",
+        leadCode: "YC16743.10601",
+        summary: "覆盖驾驶室前后悬置总成、减震器及液压/手动举升装置。",
+        groups: [
+          {
+            title: "核心总成与覆盖范围",
+            note: "来自 TT004360 驾驶室分类目录",
+            items: [
+              { seq:"01", name:"驾驶室前悬置", code:"YC16743.10601", qty:"按实车配置", tag:"代表总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", url:"https://truck-atlas-review-7c4m.vercel.app/a.html" }
+            ]
+          }
+        ]
+      }
+    ];
+
+    let activeSysId = "01";
+    let activeSeries = "nx";
+
+    const sysSidebar = document.getElementById("sysSidebar");
+    const sysStage = document.getElementById("sysStage");
+    const globalSearch = document.getElementById("globalSearch");
+    const stageImg = document.getElementById("stageImg");
+    const lightbox = document.getElementById("lightbox");
+    const lightboxImg = document.getElementById("lightboxImg");
+    const lightboxTitle = document.getElementById("lightboxTitle");
+    const lightboxSub = document.getElementById("lightboxSub");
+
+    document.querySelectorAll(".thumb-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".thumb-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        stageImg.src = btn.dataset.src;
+        stageImg.alt = btn.dataset.alt;
+      });
+    });
+
+    function openLightbox(src, title, sub = "") {
+      lightboxImg.src = src;
+      lightboxImg.alt = title;
+      lightboxTitle.textContent = title;
+      lightboxSub.textContent = sub;
+      lightbox.hidden = false;
+    }
+
+    function closeLightbox() {
+      lightbox.hidden = true;
+      lightboxImg.src = "";
+    }
+
+    document.getElementById("openStageZoom").addEventListener("click", () => {
+      openLightbox(stageImg.src, stageImg.alt, "HOWO NX 驾驶室全系统");
+    });
+
+    document.querySelectorAll("[data-zoom-src]").forEach(el => {
+      el.addEventListener("click", () => {
+        openLightbox(el.dataset.zoomSrc, el.dataset.zoomTitle, "仓储与发运场景样图");
+      });
+    });
+
+    document.getElementById("lightboxBackdrop").addEventListener("click", closeLightbox);
+    document.getElementById("lightboxClose").addEventListener("click", closeLightbox);
+    document.addEventListener("keydown", e => {
+      if (e.key === "Escape" && !lightbox.hidden) closeLightbox();
+    });
+
+    function renderSidebar() {
+      sysSidebar.innerHTML = SYSTEMS.map(sys => {
+        const count = sys.groups.reduce((acc, g) => acc + g.items.length, 0);
+        return `
+          <button class="sys-item ${sys.id === activeSysId ? "is-active" : ""}" type="button" data-sys="${sys.id}">
+            <div class="sys-left">
+              <span class="sys-num mono">${sys.id}</span>
+              <div>
+                <span class="sys-name">${sys.name}</span>
+                <span class="sys-sub mono">${sys.leadCode}</span>
+              </div>
+            </div>
+            <span class="sys-count mono">${count}</span>
+          </button>`;
+      }).join("");
+
+      sysSidebar.querySelectorAll("[data-sys]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          activeSysId = btn.dataset.sys;
+          globalSearch.value = "";
+          renderSidebar();
+          renderStage();
+        });
+      });
+    }
+
+    function renderGroupRows(items) {
+      return items.map(item => `
+        <tr>
+          <td class="mono" style="width:52px;color:#6e6e73">${item.seq}</td>
+          <td style="width:68px">
+            <div class="row-thumb" data-img="${item.img}" data-title="${item.name}" data-sub="${item.code} · ${item.qty}">
+              <img src="${item.img}" alt="${item.name}" loading="lazy" />
+            </div>
+          </td>
+          <td><a class="part-link" href="${item.url}">${item.name}</a></td>
+          <td><button class="code-pill mono" type="button" data-copy="${item.code}">${item.code}</button></td>
+          <td class="mono" style="text-align:right;font-weight:700">${item.qty}</td>
+          <td style="color:#6e6e73;font-size:13px">${item.tag}</td>
+          <td style="text-align:right;white-space:nowrap">
+            <div class="row-ops">
+              <button type="button" data-img="${item.img}" data-title="${item.name}" data-sub="${item.code} · ${item.qty}">看图</button>
+              <a href="${item.url}">详情</a>
+            </div>
+          </td>
+        </tr>`).join("");
+    }
+
+    function renderStage() {
+      if (activeSeries !== "nx") {
+        const label = activeSeries === "tx" ? "HOWO TX" : "HOWO MAX";
+        sysStage.innerHTML = `
+          <div class="pending-box">
+            <strong>${label} · 驾驶室 8 大系统结构已预留</strong>
+            <p>当前 ${label} 车系的详细零件号清单待补充，请切换回 HOWO NX 查看已核对完整的 8 大系统与 10 项明细。</p>
+          </div>`;
+        return;
+      }
+
+      const q = globalSearch.value.trim().toLowerCase();
+      if (q) {
+        const hits = [];
+        SYSTEMS.forEach(sys => {
+          sys.groups.forEach(g => {
+            g.items.forEach(item => {
+              if (item.name.toLowerCase().includes(q) || item.code.toLowerCase().includes(q)) {
+                hits.push({ ...item, sysName: `${sys.id} ${sys.name}`, groupTitle: g.title });
+              }
+            });
+          });
+        });
+
+        sysStage.innerHTML = `
+          <div class="search-banner">
+            <span>跨 8 大系统检索“${globalSearch.value.trim()}”：共匹配 ${hits.length} 项（已标明所属系统与安装位置）</span>
+            <button type="button" id="clearSearchBtn">清空搜索</button>
+          </div>
+          ${hits.length ? `
+          <div class="group-card">
+            <table class="group-table">
+              <thead>
+                <tr><th>序号</th><th>实拍</th><th>零件名称</th><th>OEM 料号</th><th style="text-align:right">用量</th><th>所属系统 / 位置</th><th style="text-align:right">操作</th></tr>
+              </thead>
+              <tbody>
+                ${hits.map(h => `
+                  <tr>
+                    <td class="mono" style="color:#6e6e73">${h.seq}</td>
+                    <td><div class="row-thumb" data-img="${h.img}" data-title="${h.name}" data-sub="${h.code}"><img src="${h.img}" alt="${h.name}" /></div></td>
+                    <td><a class="part-link" href="${h.url}">${h.name}</a></td>
+                    <td><button class="code-pill mono" type="button" data-copy="${h.code}">${h.code}</button></td>
+                    <td class="mono" style="text-align:right;font-weight:700">${h.qty}</td>
+                    <td style="font-size:12.5px;color:#053984;font-weight:600">${h.sysName} · ${h.groupTitle}</td>
+                    <td style="text-align:right"><a class="part-link" style="color:#053984" href="${h.url}">详情</a></td>
+                  </tr>`).join("")}
+              </tbody>
+            </table>
+          </div>` : `<div class="pending-box"><strong>未找到匹配零件</strong><p>请尝试输入如 AZ1771210012、ZQ1840820、铰链、保险杠。</p></div>`}
+        `;
+        document.getElementById("clearSearchBtn").addEventListener("click", () => {
+          globalSearch.value = "";
+          renderStage();
+        });
+        bindStageInteractions();
+        return;
+      }
+
+      const sys = SYSTEMS.find(s => s.id === activeSysId);
+      sysStage.innerHTML = `
+        <div class="sys-header-card">
+          <div>
+            <h3>${sys.id} · ${sys.name}（${sys.en}）</h3>
+            <p>${sys.summary}</p>
+          </div>
+          <div class="sys-mpn-box">
+            <span style="font-size:12px;color:#6e6e73">主总成号</span>
+            <strong class="mono">${sys.leadCode}</strong>
+            <button class="copy-pill" type="button" data-copy="${sys.leadCode}">复制</button>
+          </div>
+        </div>
+        ${sys.groups.map(g => `
+          <div class="group-card">
+            <div class="group-head">
+              <strong>${g.title}</strong>
+              <span>${g.note}</span>
+            </div>
+            <table class="group-table">
+              <thead>
+                <tr><th>序号</th><th>实拍</th><th>零件名称</th><th>OEM 料号</th><th style="text-align:right">每套用量</th><th>实拍属性</th><th style="text-align:right">操作</th></tr>
+              </thead>
+              <tbody>${renderGroupRows(g.items)}</tbody>
+            </table>
+          </div>`).join("")}
+      `;
+      bindStageInteractions();
+    }
+
+    function bindStageInteractions() {
+      sysStage.querySelectorAll("[data-img]").forEach(el => {
+        el.addEventListener("click", () => {
+          openLightbox(el.dataset.img, el.dataset.title, el.dataset.sub || "");
+        });
+      });
+    }
+
+    document.querySelectorAll(".series-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".series-btn").forEach(b => b.classList.remove("is-active"));
+        btn.classList.add("is-active");
+        activeSeries = btn.dataset.series;
+        renderStage();
+      });
+    });
+
+    globalSearch.addEventListener("input", renderStage);
+
+    document.addEventListener("click", e => {
+      const b = e.target.closest("[data-copy]");
+      if (!b) return;
+      navigator.clipboard?.writeText(b.dataset.copy).catch(() => {});
+      const old = b.textContent;
+      b.textContent = "已复制";
+      setTimeout(() => (b.textContent = old), 1000);
+    });
+
+    renderSidebar();
+    renderStage();
+  </script>
+</body>
+</html>
