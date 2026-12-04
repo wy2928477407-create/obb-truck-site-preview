@@ -9,7 +9,7 @@ function info(){
 function menuContent(){
  const cab=type==='cab',groups=cab?cabGroups:steeringGroups;
  body.innerHTML=`<div class="menutop"><span>${cab?'驾驶室目录':'转向系统目录'}</span><button class="closemenu" aria-label="收起目录">收起 ×</button></div><div class="menucontent"><div class="menuleft">${over(cab?'CAB SERIES':'STEERING')}<h3>${cab?'选择车系':'转向系统'}</h3>${cab?`<div class="modeltabs">${models.map(m=>`<button data-tabmodel="${m}" aria-pressed="${m===model}">${m} <span>→</span></button>`).join('')}</div>`:'<p class="quiet">NX / WD615<br>底盘转向装置</p>'}<a href="${cab?'./cab.html':'./steering.html'}" style="display:inline-block;margin-top:14px;color:#164dac;font-size:13px;font-weight:650">进入${cab?'驾驶室':'转向系统'}全部目录 →</a></div>
- <div class="menucenter"><div class="grouphead"><b>${cab?model+' 驾驶室':'转向总成'}</b><small>${cab?'八大分类':'三个分组'}</small></div><div class="menulist">${groups.map((g,i)=>`<button data-select="${i}" aria-pressed="${i===group}">${g.name}<span>›</span></button>`).join('')}</div><p class="grouphint">${cab&&model!=='NX'?'分类结构示意，具体配件待对应车型清单确认。':groups[group].parts}</p></div><div class="menudetail" aria-live="polite">${info()}</div></div>`;
+ <div class="menucenter"><div class="grouphead"><b>${cab?model+' 驾驶室':'转向总成'}</b><small>${cab?'八大分类':'三个分组'}</small></div><div class="menulist">${groups.map((g,i)=>`<a href="${itemHref(i)}" data-select="${i}" aria-pressed="${i===group}">${g.name}<span>›</span></a>`).join('')}</div><p class="grouphint">${cab&&model!=='NX'?'分类结构示意，具体配件待对应车型清单确认。':groups[group].parts}</p></div><div class="menudetail" aria-live="polite">${info()}</div></div>`;
 }
 function openMenu(next,options={}){
  clearTimeout(timer);type=next;model=options.model||'NX';group=Number(options.group||0);pinned=!!options.pin;
@@ -32,6 +32,11 @@ headerEl.addEventListener('pointerenter',()=>clearTimeout(timer));
 headerEl.addEventListener('focusout',e=>{if(type&&e.relatedTarget&&!headerEl.contains(e.relatedTarget))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
 const CAB_CAT_KEYS = ['body','door','glass','mirror','exterior','dash','seat','susp'];
+function itemHref(idx){
+ if(type==='steer') return './product-steering.html';
+ if(model==='NX' && Number(idx)===0) return './product-nx-cab.html';
+ return `./cab.html?series=${model.toLowerCase()}&cat=${CAB_CAT_KEYS[Number(idx)]||'all'}`;
+}
 function selectGroup(idx){
  group = Number(idx);
  body.querySelectorAll('[data-select]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
