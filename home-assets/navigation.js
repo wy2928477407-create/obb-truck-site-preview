@@ -31,6 +31,17 @@ headerEl.addEventListener('pointerleave',()=>{if(!pinned)timer=setTimeout(()=>cl
 headerEl.addEventListener('pointerenter',()=>clearTimeout(timer));
 headerEl.addEventListener('focusout',e=>{if(type&&e.relatedTarget&&!headerEl.contains(e.relatedTarget))closeMenu()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeMenu(true)});
+const CAB_CAT_KEYS = ['body','door','glass','mirror','exterior','dash','seat','susp'];
+function selectGroup(idx){
+ group = Number(idx);
+ body.querySelectorAll('[data-select]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));
+ body.querySelector('.menudetail').innerHTML=info();
+ if(model==='NX'||type==='steer')body.querySelector('.grouphint').textContent=(type==='steer'?steeringGroups:cabGroups)[group].parts;
+}
+body.addEventListener('pointerover',e=>{
+ const item=e.target.closest('[data-select]');
+ if(item && Number(item.dataset.select)!==group) selectGroup(item.dataset.select);
+});
 document.addEventListener('click',e=>{
  const jump=e.target.closest('[data-open]'),tab=e.target.closest('[data-tabmodel]'),item=e.target.closest('[data-select]');
  if(jump){
@@ -39,7 +50,14 @@ document.addEventListener('click',e=>{
   return;
  }
  if(tab){model=tab.dataset.tabmodel;group=0;menuContent();body.querySelector('[data-tabmodel="'+model+'"]').focus({preventScroll:true});return}
- if(item){group=Number(item.dataset.select);body.querySelectorAll('[data-select]').forEach((b,i)=>b.setAttribute('aria-pressed',String(i===group)));body.querySelector('.menudetail').innerHTML=info();if(model==='NX'||type==='steer')body.querySelector('.grouphint').textContent=(type==='steer'?steeringGroups:cabGroups)[group].parts;return}
+ if(item){
+  const idx=Number(item.dataset.select);
+  if(type==='steer'){ window.location.href='./product-steering.html'; return; }
+  if(model==='NX' && idx===0){ window.location.href='./product-nx-cab.html'; return; }
+  const catKey=CAB_CAT_KEYS[idx]||'all';
+  window.location.href=`./cab.html?series=${model.toLowerCase()}&cat=${catKey}`;
+  return;
+ }
  if(e.target.closest('.closemenu')){closeMenu(true);return}
  if(!headerEl.contains(e.target)||e.target.closest('.navlink'))closeMenu();
 });

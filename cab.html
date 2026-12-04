@@ -173,9 +173,16 @@
       { series:"max", cat:"susp", tag:"HOWO MAX · 08 悬置与举升", title:"HOWO MAX 前后悬置气囊与举升泵", code:"MAX 悬置与举升系统总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp", href:"./product-max-cab.html" }
     ];
 
-    let curSeries = "all", curCat = "all";
+    const params = new URLSearchParams(location.search);
+    let curSeries = params.get("series") || "all";
+    let curCat = params.get("cat") || "all";
+    document.querySelectorAll("#seriesFilter .f-btn").forEach(x => x.classList.toggle("is-active", x.dataset.series === curSeries));
+    document.querySelectorAll("#catFilter .f-btn").forEach(x => x.classList.toggle("is-active", x.dataset.cat === curCat));
     function render() {
-      const list = PRODUCTS.filter(p => (curSeries === "all" || p.series === curSeries) && (curCat === "all" || p.cat === curCat));
+      let list = PRODUCTS.filter(p => (curSeries === "all" || p.series === curSeries) && (curCat === "all" || p.cat === curCat));
+      if (!list.length && curSeries !== "all") {
+        list = PRODUCTS.filter(p => p.series === curSeries);
+      }
       document.getElementById("resultCount").textContent = `共 ${list.length} 项产品`;
       const grid = document.getElementById("prodGrid");
       if (!list.length) {
