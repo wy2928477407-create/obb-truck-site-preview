@@ -8,7 +8,7 @@ function info(){
 }
 function menuContent(){
  const cab=type==='cab',groups=cab?cabGroups:steeringGroups;
- body.innerHTML=`<div class="menutop"><span>${cab?'驾驶室目录':'转向系统目录'}</span><button class="closemenu" aria-label="收起目录">收起 ×</button></div><div class="menucontent"><div class="menuleft">${over(cab?'CAB SERIES':'STEERING')}<h3>${cab?'选择车系':'转向系统'}</h3>${cab?`<div class="modeltabs">${models.map(m=>`<button data-tabmodel="${m}" aria-pressed="${m===model}">${m} <span>→</span></button>`).join('')}</div>`:'<p class="quiet">NX / WD615<br>底盘转向装置</p>'}<a href="${cab?'./cab.html':'./steering.html'}" style="display:inline-block;margin-top:14px;color:#164dac;font-size:13px;font-weight:650">进入${cab?'驾驶室':'转向系统'}全部目录 →</a></div>
+ body.innerHTML=`<div class="menutop"><span>${cab?'驾驶室目录':'转向系统目录'}</span><button class="closemenu" aria-label="收起目录">收起 ×</button></div><div class="menucontent"><div class="menuleft">${over(cab?'CAB SERIES':'STEERING')}<h3>${cab?'选择车系':'转向系统'}</h3>${cab?`<div class="modeltabs">${models.map(m=>`<a href="./cab.html?series=${m.toLowerCase()}" data-tabmodel="${m}" aria-pressed="${m===model}">${m} <span>→</span></a>`).join('')}</div>`:'<p class="quiet">NX / WD615<br>底盘转向装置</p>'}<a href="${cab?'./cab.html':'./steering.html'}" style="display:inline-block;margin-top:14px;color:#164dac;font-size:13px;font-weight:650">进入${cab?'驾驶室':'转向系统'}全部目录 →</a></div>
  <div class="menucenter"><div class="grouphead"><b>${cab?model+' 驾驶室':'转向总成'}</b><small>${cab?'八大分类':'三个分组'}</small></div><div class="menulist">${groups.map((g,i)=>`<a href="${itemHref(i)}" data-select="${i}" aria-pressed="${i===group}">${g.name}<span>›</span></a>`).join('')}</div><p class="grouphint">${cab&&model!=='NX'?'分类结构示意，具体配件待对应车型清单确认。':groups[group].parts}</p></div><div class="menudetail" aria-live="polite">${info()}</div></div>`;
 }
 function openMenu(next,options={}){
@@ -44,6 +44,8 @@ function selectGroup(idx){
  if(model==='NX'||type==='steer')body.querySelector('.grouphint').textContent=(type==='steer'?steeringGroups:cabGroups)[group].parts;
 }
 body.addEventListener('pointerover',e=>{
+ const tab=e.target.closest('[data-tabmodel]');
+ if(tab && tab.dataset.tabmodel!==model){ model=tab.dataset.tabmodel; group=0; menuContent(); return; }
  const item=e.target.closest('[data-select]');
  if(item && Number(item.dataset.select)!==group) selectGroup(item.dataset.select);
 });
@@ -54,7 +56,7 @@ document.addEventListener('click',e=>{
   window.location.href = dest;
   return;
  }
- if(tab){model=tab.dataset.tabmodel;group=0;menuContent();body.querySelector('[data-tabmodel="'+model+'"]').focus({preventScroll:true});return}
+ 
  if(item){
   const idx=Number(item.dataset.select);
   if(type==='steer'){ window.location.href='./product-steering.html'; return; }
