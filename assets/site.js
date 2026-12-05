@@ -228,3 +228,126 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   });
 });
+
+// 全站内页统一的顶部「驾驶室 / 转向系统」悬浮下拉分类面板
+(function initGlobalNavFlyout() {
+  const CAB_MODELS = ["NX", "TX", "MAX"];
+  const CAB_CATS = [
+    { key: "body", name: "驾驶室本体", part: "驾驶室本体带车门", number: "AZ1771100004", parts: "涂漆驾驶室本体、带车门驾驶室本体", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" },
+    { key: "door", name: "车门与附件", part: "车门总成与四处铰链", number: "AZ1771210011 / 0012", parts: "左右车门、门铰链、门锁与玻璃升降器", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
+    { key: "glass", name: "风窗与雨刮", part: "前挡风玻璃与雨刮", number: "风窗与雨刮系统", parts: "前挡风玻璃、雨刮臂总成、喷水电机", img: "https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp" },
+    { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "后视镜总成", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/real-mirror.jpg" },
+    { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "车身外饰件组", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/real-exterior.jpg" },
+    { key: "dash", name: "仪表台与空调", part: "仪表台与暖风空调", number: "仪表台总成", parts: "仪表台骨架、组合开关、暖风箱与冷凝器", img: "https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp" },
+    { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "座椅与内饰组", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "https://truck-atlas-review-7c4m.vercel.app/images/cab-interior-photo.webp" },
+    { key: "susp", name: "悬置与举升", part: "前后悬置与液压举升", number: "悬置举升总成", parts: "前后悬置气囊、驾驶室液压举升泵与油缸", img: "https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp" }
+  ];
+  const STEER_CATS = [
+    { key: "ctrl", name: "转向操纵", part: "转向操纵装置总成", number: "AC95254701012", parts: "转向盘、转向管柱总成", img: "https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp" },
+    { key: "assist", name: "转向助力", part: "转向助力油泵与转向机", number: "WG9725471016", parts: "转向机、转向助力油泵、高压油管与油罐", img: "https://truck-atlas-review-7c4m.vercel.app/banner-assets/pump.webp" },
+    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/parts-hinge-bolts.jpg" }
+  ];
+
+  document.addEventListener("DOMContentLoaded", () => {
+    const header = document.querySelector("header.header");
+    if (!header || document.getElementById("flyout")) return;
+    const cabLink = header.querySelector('.nav a[href="./cab.html"]');
+    const steerLink = header.querySelector('.nav a[href="./steering.html"]');
+    if (!cabLink || !steerLink) return;
+
+    const fly = document.createElement("section");
+    fly.className = "obb-flyout";
+    fly.id = "obbFlyout";
+    fly.setAttribute("aria-label", "产品目录");
+    header.appendChild(fly);
+
+    let activeType = "";
+    let activeModel = "NX";
+    let activeIdx = 0;
+    let closeTimer = 0;
+
+    function itemUrl(idx) {
+      if (activeType === "steer") return "./product-steering.html";
+      if (activeModel === "NX" && idx === 0) return "./product-nx-cab.html";
+      return `./cab.html?series=${activeModel.toLowerCase()}&cat=${CAB_CATS[idx].key}`;
+    }
+
+    function renderDetail() {
+      const list = activeType === "cab" ? CAB_CATS : STEER_CATS;
+      const item = list[activeIdx] || list[0];
+      const d = fly.querySelector(".obb-fly-detail");
+      const h = fly.querySelector(".obb-fly-hint");
+      if (d) {
+        d.innerHTML = `<img src="${item.img}" alt="${item.part}" /><div><small>${activeType === "steer" ? "NX / WD615" : activeModel + " 驾驶室"}</small><h4>${item.part}</h4><span class="mono">${item.number}</span></div>`;
+      }
+      if (h) h.textContent = item.parts;
+    }
+
+    function renderMenu() {
+      const isCab = activeType === "cab";
+      const list = isCab ? CAB_CATS : STEER_CATS;
+      fly.innerHTML = `
+        <div class="container">
+          <div class="obb-fly-top">
+            <span>${isCab ? "驾驶室目录" : "转向系统目录"}</span>
+            <button type="button" class="obb-fly-close">收起 ×</button>
+          </div>
+          <div class="obb-fly-grid">
+            <div class="obb-fly-left">
+              <div class="obb-fly-over">${isCab ? "CAB SERIES" : "STEERING"}</div>
+              <h3>${isCab ? "选择车系" : "转向系统"}</h3>
+              ${isCab
+                ? `<div class="obb-model-tabs">${CAB_MODELS.map(m => `<a href="./cab.html?series=${m.toLowerCase()}" data-m="${m}" aria-pressed="${m === activeModel}">${m} <span>→</span></a>`).join("")}</div>`
+                : `<p style="font-size:13px;color:var(--muted);line-height:1.8">NX / WD615<br>底盘转向装置</p>`}
+            </div>
+            <div>
+              <div class="obb-group-head"><b>${isCab ? activeModel + " 驾驶室" : "转向总成"}</b><small>${isCab ? "八大分类" : "三个分组"}</small></div>
+              <div class="obb-cat-list">${list.map((g, i) => `<a href="${itemUrl(i)}" data-i="${i}" aria-pressed="${i === activeIdx}">${g.name}<span>›</span></a>`).join("")}</div>
+              <p class="obb-fly-hint"></p>
+            </div>
+            <div class="obb-fly-detail"></div>
+          </div>
+        </div>`;
+      renderDetail();
+      fly.querySelector(".obb-fly-close").onclick = () => closeMenu();
+    }
+
+    function openMenu(t) {
+      clearTimeout(closeTimer);
+      if (activeType !== t) {
+        activeType = t;
+        activeIdx = 0;
+        renderMenu();
+      }
+      header.classList.add("menu-open");
+    }
+
+    function closeMenu() {
+      clearTimeout(closeTimer);
+      header.classList.remove("menu-open");
+    }
+
+    cabLink.addEventListener("pointerenter", () => openMenu("cab"));
+    steerLink.addEventListener("pointerenter", () => openMenu("steer"));
+    header.addEventListener("pointerleave", () => {
+      closeTimer = setTimeout(closeMenu, 160);
+    });
+    header.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+
+    fly.addEventListener("pointerover", e => {
+      const mBtn = e.target.closest("[data-m]");
+      if (mBtn && mBtn.dataset.m !== activeModel) {
+        activeModel = mBtn.dataset.m;
+        activeIdx = 0;
+        renderMenu();
+        return;
+      }
+      const cBtn = e.target.closest("[data-i]");
+      if (cBtn && Number(cBtn.dataset.i) !== activeIdx) {
+        activeIdx = Number(cBtn.dataset.i);
+        fly.querySelectorAll("[data-i]").forEach((el, k) => el.setAttribute("aria-pressed", String(k === activeIdx)));
+        renderDetail();
+      }
+    });
+  });
+})();
