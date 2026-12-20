@@ -1,2 +1,400 @@
 <!doctype html>
-<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>欧百博 · 驾驶室与转向系统配件</title><link rel="icon" href="data:,"><link rel="stylesheet" href="./home-assets/site.css?v=20261204c"><link rel="stylesheet" href="./home-assets/banner.css"><script src="./home-assets/banner.js" defer></script><script src="./home-assets/catalog.js" defer></script><link rel="stylesheet" href="./home-assets/cab-locator.css"><script src="./home-assets/cab-locator.js" defer></script><link rel="stylesheet" href="./home-assets/home-sections.css"><script src="./home-assets/home-sections.js" defer></script><script src="./home-assets/home.js?v=20261204c" defer></script><script src="./home-assets/navigation.js?v=20261204c" defer></script><link rel="stylesheet" href="./home-assets/brand-navigation.css"><script src="./home-assets/brand-navigation.js" defer></script></head><body data-variant="a"><div id="app"></div></body></html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>欧百博 OBB｜重卡驾驶室总成与转向系统配件</title>
+  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261220" />
+  <style>
+    /* SDEE 风格全宽真实摄影 Banner */
+    .hero-banner {
+      position: relative;
+      min-height: 520px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      color: #ffffff;
+      background: #071426;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 45%;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    .hero-bg.is-active { opacity: 1; }
+    .hero-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(95deg, rgba(7, 20, 38, 0.88) 0%, rgba(11, 31, 58, 0.68) 48%, rgba(7, 20, 38, 0.35) 100%);
+    }
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      padding: 68px 0 36px;
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 32px;
+      align-items: center;
+    }
+    .hero-inner h1 {
+      font-size: 40px;
+      font-weight: 800;
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      margin-bottom: 14px;
+    }
+    .hero-inner p {
+      font-size: 15.5px;
+      color: rgba(255, 255, 255, 0.86);
+      max-width: 580px;
+      margin-bottom: 24px;
+    }
+    .hero-search {
+      display: flex;
+      gap: 8px;
+      max-width: 480px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 6px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      backdrop-filter: blur(8px);
+      margin-bottom: 20px;
+    }
+    .hero-search input {
+      flex: 1;
+      border: none;
+      background: transparent;
+      color: #ffffff;
+      padding: 0 16px;
+      font-size: 13.5px;
+      outline: none;
+    }
+    .hero-search input::placeholder { color: rgba(255, 255, 255, 0.7); }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; align-items: center; }
+    .btn-white {
+      height: 42px;
+      padding: 0 22px;
+      display: inline-flex;
+      align-items: center;
+      background: #ffffff;
+      color: var(--navy);
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+    }
+    .btn-ghost {
+      height: 42px;
+      padding: 0 20px;
+      display: inline-flex;
+      align-items: center;
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      color: #ffffff;
+      border-radius: 999px;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    .hero-dots { display: flex; gap: 8px; justify-content: flex-end; align-self: end; }
+    .hero-dot {
+      width: 28px;
+      height: 6px;
+      border-radius: 999px;
+      border: none;
+      background: rgba(255, 255, 255, 0.35);
+      cursor: pointer;
+    }
+    .hero-dot.is-active { background: #ffffff; width: 42px; }
+
+    .hero-metrics {
+      position: relative;
+      z-index: 2;
+      background: rgba(7, 20, 38, 0.72);
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+      backdrop-filter: blur(8px);
+    }
+    .metrics-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 16px;
+      padding: 18px 0;
+    }
+    .m-item strong { display: block; font-size: 20px; font-weight: 800; color: #ffffff; }
+    .m-item span { font-size: 12.5px; color: rgba(255, 255, 255, 0.75); }
+
+    .series-tabs { display: flex; gap: 8px; }
+    .s-tab {
+      padding: 6px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: transparent;
+      color: rgba(255, 255, 255, 0.85);
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .s-tab.is-active { background: #ffffff; color: var(--navy); border-color: #ffffff; }
+  </style>
+</head>
+<body>
+  <div class="sdee-topbar">
+    <div class="container">
+      <span>欧百博 OBB · 重卡驾驶室总成与转向系统出口供货</span>
+      <div class="sdee-topbar-links">
+        <a href="./contact.html">WhatsApp</a>
+        <a href="./contact.html">电话</a>
+        <a href="./contact.html">邮箱</a>
+      </div>
+    </div>
+  </div>
+
+  <header class="sdee-header">
+    <div class="container header-inner">
+      <a class="brand" href="./index.html"><img src="https://truck-atlas-review-7c4m.vercel.app/images/oubaibo-logo-a.png" alt="欧百博 OBB" /></a>
+      <nav class="nav">
+        <a class="active" href="./index.html">首页</a>
+        <a href="./cab.html">驾驶室</a>
+        <a href="./steering.html">转向系统</a>
+        <a href="./about.html">关于我们</a>
+        <a href="./news.html">新闻</a>
+        <a href="./contact.html">联系我们</a>
+      </nav>
+      <a class="header-cta" href="./contact.html">在线留言</a>
+    </div>
+  </header>
+
+  <section class="hero-banner">
+    <img class="hero-bg is-active" src="./assets/banner-howo-real-1.jpg" alt="中国重汽 HOWO 重卡实车" />
+    <img class="hero-bg" src="./assets/banner-warehouse-real.webp" alt="欧百博重卡配件仓储实景" />
+    <div class="hero-overlay"></div>
+    <div class="container hero-inner">
+      <div>
+        <h1>重卡驾驶室总成与转向系统配件</h1>
+        <p>覆盖 HOWO NX、TX、MAX 驾驶室本体、车门、外饰件及底盘转向装置，按原厂 OEM 料号清单精确配齐发运。</p>
+        <form class="hero-search" onsubmit="event.preventDefault(); const q=this.q.value.trim(); location.href='./cab.html'+(q?'?q='+encodeURIComponent(q):'');">
+          <input name="q" type="search" placeholder="输入配件名称或 OEM 料号（如 AZ1771100004）" />
+          <button class="btn-primary" type="submit" style="height:34px;padding:0 18px;font-size:13px">查找配件</button>
+        </form>
+        <div class="hero-ctas">
+          <a class="btn-white" href="./cab.html">浏览驾驶室目录</a>
+          <a class="btn-ghost" href="./steering.html">查看转向系统</a>
+        </div>
+      </div>
+      <div class="hero-dots">
+        <button class="hero-dot is-active" type="button" data-slide="0" aria-label="实车展拍"></button>
+        <button class="hero-dot" type="button" data-slide="1" aria-label="仓储实景"></button>
+      </div>
+    </div>
+    <div class="hero-metrics">
+      <div class="container metrics-grid">
+        <div class="m-item"><strong>HOWO NX / TX / MAX</strong><span>三大重卡驾驶室车系</span></div>
+        <div class="m-item"><strong>8 大系统 · 3 转向分组</strong><span>总成与常用易损件全覆盖</span></div>
+        <div class="m-item"><strong>25,000㎡ 厂区</strong><span>6,000㎡ 标准货架现货仓储</span></div>
+        <div class="m-item"><strong>钢架 / 出口木箱</strong><span>支持整柜及散货拼柜海运</span></div>
+      </div>
+    </div>
+  </section>
+
+  <main class="page-wrap">
+    <div class="container" style="display:flex;flex-direction:column;gap:24px">
+      <!-- 板块 1：核心主推产品 -->
+      <section class="section-card">
+        <div class="section-bar">
+          <span class="section-bar-title">核心主推总成</span>
+          <a class="section-bar-sub" href="./cab.html">查看全部目录 →</a>
+        </div>
+        <div class="section-body">
+          <div class="grid-4">
+            <a class="photo-card" href="./product-nx-cab.html">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" alt="HOWO NX 驾驶室本体带车门" />
+              <div class="photo-card-body">
+                <strong>HOWO NX 驾驶室本体带车门</strong>
+                <span class="mono">AZ1771100004 · 含 10 项组件</span>
+              </div>
+            </a>
+            <a class="photo-card" href="./product-tx-cab.html">
+              <img src="./assets/banner-howo-real-1.jpg" alt="HOWO TX 驾驶室总成" />
+              <div class="photo-card-body">
+                <strong>HOWO TX 驾驶室总成</strong>
+                <span class="mono">TX 系列 · 白车身与外饰套件</span>
+              </div>
+            </a>
+            <a class="photo-card" href="./product-max-cab.html">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp" alt="HOWO MAX 驾驶室总成" />
+              <div class="photo-card-body">
+                <strong>HOWO MAX 驾驶室总成</strong>
+                <span class="mono">MAX 系列 · 高顶壳体与悬置</span>
+              </div>
+            </a>
+            <a class="photo-card" href="./product-steering.html">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/banner-assets/pump.webp" alt="转向操纵与助力总成" />
+              <div class="photo-card-body">
+                <strong>转向操纵与助力总成</strong>
+                <span class="mono">AC95254701012 · 管柱/油泵/杆系</span>
+              </div>
+            </a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 板块 2：驾驶室八大系统与转向系统分类 -->
+      <section class="section-card">
+        <div class="section-bar">
+          <span class="section-bar-title">产品分类体系（按车系与系统浏览）</span>
+          <div class="series-tabs" id="homeSeriesTabs">
+            <button class="s-tab is-active" type="button" data-s="nx">HOWO NX</button>
+            <button class="s-tab" type="button" data-s="tx">HOWO TX</button>
+            <button class="s-tab" type="button" data-s="max">HOWO MAX</button>
+          </div>
+        </div>
+        <div class="section-body">
+          <div class="grid-4" id="homeCatGrid"></div>
+          <div style="margin-top:20px;padding-top:18px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+            <div>
+              <strong>底盘转向系统（三大分组）</strong>
+              <span style="color:var(--muted);font-size:13px;margin-left:10px">转向操纵装置 · 转向助力总成 · 转向杆系与球头</span>
+            </div>
+            <a class="btn-outline" href="./steering.html" style="height:36px;padding:0 18px;font-size:13px">进入转向系统目录</a>
+          </div>
+        </div>
+      </section>
+
+      <!-- 板块 3：仓储发运与国外客户来访 -->
+      <section class="section-card">
+        <div class="section-bar">
+          <span class="section-bar-title">仓储实拍与客户验货现场</span>
+          <a class="section-bar-sub" href="./about.html">了解欧百博厂区 →</a>
+        </div>
+        <div class="section-body">
+          <div class="grid-3">
+            <div class="photo-card">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/storage.jpg" alt="6,000㎡ 配件仓储" />
+              <div class="photo-card-body">
+                <strong>6,000㎡ 标准货架仓储</strong>
+                <span>驾驶室钣金、门铰链与紧固件按 OEM 料号分架管理</span>
+              </div>
+            </div>
+            <div class="photo-card">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/checking.jpg" alt="海外客户现场核对" />
+              <div class="photo-card-body">
+                <strong>海外客户来访验货</strong>
+                <span>出库前按清单逐项核对孔距、配件数量与包装标准</span>
+              </div>
+            </div>
+            <div class="photo-card">
+              <img src="https://truck-atlas-review-7c4m.vercel.app/images/warehouse-gallery/dispatch.jpg" alt="海运装柜发运" />
+              <div class="photo-card-body">
+                <strong>出口钢架与木箱装柜</strong>
+                <span>防震固定发运，支持整柜及与其他配件拼箱</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 板块 4：常见问题 FAQ -->
+      <section class="section-card">
+        <div class="section-bar">
+          <span class="section-bar-title">常见问题 FAQ</span>
+        </div>
+        <div class="section-body">
+          <div class="faq-list">
+            <div class="faq-item">
+              <button class="faq-q" type="button"><span>1. 订购驾驶室本体带车门总成时，是否包含随套螺丝？</span><span>−</span></button>
+              <div class="faq-a">是的，例如 AZ1771100004 总成已按清单配齐左右车门、4 处门铰链、30 颗 M8 法兰面螺栓及 2 片补强胶片。</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button"><span>2. 如何避免发错左置（LHD）或右置（RHD）驾驶室与转向机？</span><span>+</span></button>
+              <div class="faq-a" hidden>请在留言中注明驾驶方向或提供 17 位 VIN 车架号，业务专员核对原厂图号后再安排配货。</div>
+            </div>
+            <div class="faq-item">
+              <button class="faq-q" type="button"><span>3. 大件驾驶室壳体与易损配件如何出口海运？</span><span>+</span></button>
+              <div class="faq-a" hidden>大件驾驶室采用专用铁架或出口木箱固定防变形，支持整柜直发或散货拼箱。</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="sdee-footer" id="contact-form">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-info">
+          <h2>联系欧百博 OBB</h2>
+          <p>留下您的车型、VIN 车架号或 OEM 料号清单，英语 / 俄语 / 中文专员将在 24 小时内通过 WhatsApp 或邮件与您核对配货方案。</p>
+          <ul class="footer-pts">
+            <li><span>图号核对</span><strong>支持 VIN 车架号与原厂料号直查</strong></li>
+            <li><span>产品范围</span><strong>HOWO NX / TX / MAX 驾驶室与转向系统</strong></li>
+            <li><span>出口打包</span><strong>专用钢架 / 木箱 · 支持拼柜发运</strong></li>
+          </ul>
+        </div>
+        <form class="footer-form" onsubmit="event.preventDefault();document.getElementById('msgHome').hidden=false;">
+          <div class="f-field"><label>姓名</label><input type="text" required placeholder="Alexei / John" /></div>
+          <div class="f-field"><label>国家 / 公司</label><input type="text" required placeholder="Company & Country" /></div>
+          <div class="f-field"><label>WhatsApp / 邮箱</label><input type="text" required placeholder="+7 / email@company.com" /></div>
+          <div class="f-field"><label>所需车型或料号</label><input type="text" placeholder="如 HOWO NX / AZ1771100004" /></div>
+          <div class="f-field full"><label>需求说明</label><textarea placeholder="型号、数量、左置/右置或目的港"></textarea></div>
+          <div class="full" style="display:flex;align-items:center;gap:12px">
+            <button class="btn-primary" type="submit">发送留言</button>
+            <span id="msgHome" hidden style="color:#047857;font-weight:600;font-size:13px">已记录留言（静态演示）</span>
+          </div>
+        </form>
+      </div>
+      <div class="footer-bottom">
+        <span>欧百博 OBB · 重卡驾驶室与转向系统配件</span>
+        <div class="footer-links">
+          <a href="./index.html">首页</a>
+          <a href="./cab.html">驾驶室</a>
+          <a href="./steering.html">转向系统</a>
+          <a href="./about.html">关于我们</a>
+          <a href="./news.html">新闻</a>
+          <a href="./contact.html">联系我们</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/sdee-theme.js?v=20261220"></script>
+  <script>
+    // Banner 双图切换
+    const slides = document.querySelectorAll(".hero-bg");
+    const dots = document.querySelectorAll(".hero-dot");
+    dots.forEach(d => d.addEventListener("click", () => {
+      const i = Number(d.dataset.slide);
+      slides.forEach((s, k) => s.classList.toggle("is-active", k === i));
+      dots.forEach((x, k) => x.classList.toggle("is-active", k === i));
+    }));
+
+    // 八大驾驶室系统按车系渲染（全实拍封面）
+    const CATS = [
+      { key:"body", name:"01. 驾驶室本体", desc:"带车门总成 / 白车身壳体", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" },
+      { key:"door", name:"02. 车门与附件", desc:"左右车门 / 四角门铰链 / 门锁", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
+      { key:"glass", name:"03. 风窗与雨刮", desc:"前挡风玻璃 / 雨刮臂 / 电机", img:"https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp" },
+      { key:"mirror", name:"04. 后视镜系统", desc:"主镜 / 广角镜 / 下视镜支架", img:"./assets/real-mirror.jpg" },
+      { key:"exterior", name:"05. 车身外饰件", desc:"前面罩 / 保险杠 / 轮眉挡泥板", img:"./assets/real-exterior.jpg" },
+      { key:"dash", name:"06. 仪表台与空调", desc:"仪表台骨架 / 组合开关 / 暖风", img:"https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp" },
+      { key:"seat", name:"07. 座椅与内饰", desc:"气囊主驾座椅 / 卧铺 / 顶棚", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-interior-photo.webp" },
+      { key:"susp", name:"08. 悬置与举升", desc:"前后悬置气囊 / 液压举升泵", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp" }
+    ];
+    let curSeries = "nx";
+    function renderHomeCats() {
+      document.getElementById("homeCatGrid").innerHTML = CATS.map(c => {
+        const href = (curSeries === "nx" && c.key === "body") ? "./product-nx-cab.html" : `./cab.html?series=${curSeries}&cat=${c.key}`;
+        return `<a class="photo-card" href="${href}"><img src="${c.img}" alt="${c.name}" /><div class="photo-card-body"><strong>${c.name}</strong><span>${c.desc}</span></div></a>`;
+      }).join("");
+    }
+    document.querySelectorAll("#homeSeriesTabs .s-tab").forEach(btn => btn.addEventListener("click", () => {
+      document.querySelectorAll("#homeSeriesTabs .s-tab").forEach(x => x.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      curSeries = btn.dataset.s;
+      renderHomeCats();
+    }));
+    renderHomeCats();
+  </script>
+</body>
+</html>

@@ -1,0 +1,191 @@
+// 统一交互：导航悬浮分类面板、SDEE 规整组件明细表、图库切换、放大灯箱、复制料号与 FAQ
+window.initSdeeProductPage = function (cfg) {
+  const parts = cfg.parts || [];
+  let curCat = "all";
+  let query = "";
+
+  function openLightbox(src, title) {
+    const lb = document.getElementById("lightbox");
+    if (!lb) return;
+    document.getElementById("lbImg").src = src;
+    document.getElementById("lbTitle").textContent = title || "实物实拍图";
+    lb.hidden = false;
+  }
+
+  function renderTable() {
+    const tbody = document.getElementById("bomBody");
+    if (!tbody) return;
+    const q = query.trim().toLowerCase();
+    const list = parts.filter(p => {
+      const mCat = curCat === "all" || p.cat === curCat;
+      const mQ = !q || p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.pos.toLowerCase().includes(q);
+      return mCat && mQ;
+    });
+    const countEl = document.getElementById("bomCount");
+    if (countEl) countEl.textContent = `共 ${list.length} 项`;
+    if (!list.length) {
+      tbody.innerHTML = `<tr><td colspan="7" style="text-align:center;padding:28px;color:var(--muted)">未找到匹配组件，请清空搜索关键词。</td></tr>`;
+      return;
+    }
+    tbody.innerHTML = list.map(p => `
+      <tr>
+        <td class="mono">${p.seq}</td>
+        <td><div class="part-thumb-cell" data-zoom-src="${p.img}" data-zoom-title="${p.seq}. ${p.name}（${p.code}）"><img src="${p.img}" alt="${p.name}" /></div></td>
+        <td><strong>${p.name}</strong></td>
+        <td><span class="code-tag mono">${p.code}</span></td>
+        <td class="mono" style="font-weight:700">${p.qty}</td>
+        <td>${p.pos}</td>
+        <td style="text-align:right">
+          <button class="t-btn" type="button" data-zoom-src="${p.img}" data-zoom-title="${p.seq}. ${p.name}（${p.code}）">看图</button>
+          <button class="t-btn" type="button" data-lead-code="${p.code}" data-lead-name="${p.name}">带入留言</button>
+        </td>
+      </tr>
+    `).join("");
+  }
+
+  document.querySelectorAll(".f-pill").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".f-pill").forEach(x => x.classList.remove("is-active"));
+      btn.classList.add("is-active");
+      curCat = btn.dataset.cat;
+      renderTable();
+    });
+  });
+
+  const searchEl = document.getElementById("bomSearch");
+  if (searchEl) {
+    searchEl.addEventListener("input", e => { query = e.target.value; renderTable(); });
+  }
+
+  document.addEventListener("click", e => {
+    const z = e.target.closest("[data-zoom-src]");
+    if (z) { openLightbox(z.dataset.zoomSrc, z.dataset.zoomTitle); return; }
+    const l = e.target.closest("[data-lead-code]");
+    if (l) {
+      const codeInput = document.getElementById("leadCodeInput");
+      const noteInput = document.getElementById("leadNoteInput");
+      if (codeInput) codeInput.value = `${l.dataset.leadCode} (${l.dataset.leadName})`;
+      if (noteInput) noteInput.value = `需要核对 ${cfg.assemblyCode} 下的组件 ${l.dataset.leadName}（${l.dataset.leadCode}），请确认供货周期与包装。`;
+      const cf = document.getElementById("contact-form");
+      if (cf) cf.scrollIntoView({ behavior: "smooth" });
+    }
+  });
+
+  document.querySelectorAll(".pdp-thumb").forEach(b => {
+    b.addEventListener("click", () => {
+      document.querySelectorAll(".pdp-thumb").forEach(x => x.classList.remove("is-active"));
+      b.classList.add("is-active");
+      document.getElementById("mainImg").src = b.dataset.src;
+    });
+  });
+
+  const stage = document.getElementById("pdpStage");
+  if (stage) {
+    stage.addEventListener("click", () => openLightbox(document.getElementById("mainImg").src, cfg.assemblyTitle));
+  }
+
+  renderTable();
+};
+
+document.addEventListener("DOMContentLoaded", () => {
+  // 拷贝料号
+  document.querySelectorAll("[data-copy]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      if (navigator.clipboard) navigator.clipboard.writeText(btn.dataset.copy).catch(() => {});
+      const old = btn.textContent;
+      btn.classList.add("is-copied");
+      btn.textContent = "已复制";
+      setTimeout(() => { btn.classList.remove("is-copied"); btn.textContent = old; }, 1500);
+    });
+  });
+
+  // 灯箱关闭
+  const lb = document.getElementById("lightbox");
+  const lbClose = document.getElementById("lbClose");
+  if (lb && lbClose) {
+    lbClose.onclick = () => lb.hidden = true;
+    lb.onclick = e => { if (e.target === lb) lb.hidden = true; };
+    document.addEventListener("keydown", e => { if (e.key === "Escape") lb.hidden = true; });
+  }
+
+  // FAQ 折叠
+  document.querySelectorAll(".faq-q").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const ans = btn.nextElementSibling;
+      const open = ans.hidden;
+      ans.hidden = !open;
+      btn.lastElementChild.textContent = open ? "−" : "+";
+    });
+  });
+
+  // 顶部「驾驶室 / 转向系统」悬浮下拉分类面板
+  const header = document.querySelector("header.sdee-header");
+  if (!header) return;
+  const cabLink = header.querySelector('.nav a[href="./cab.html"]');
+  const steerLink = header.querySelector('.nav a[href="./steering.html"]');
+  if (!cabLink || !steerLink) return;
+
+  const CAB_MODELS = ["NX", "TX", "MAX"];
+  const CAB_CATS = [
+    { key: "body", name: "驾驶室本体", part: "驾驶室本体带车门", number: "AZ1771100004", parts: "涂漆驾驶室本体、带车门驾驶室本体", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" },
+    { key: "door", name: "车门与附件", part: "车门总成与四处铰链", number: "AZ1771210011 / 0012", parts: "左右车门、门铰链、门锁与玻璃升降器", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
+    { key: "glass", name: "风窗与雨刮", part: "前挡风玻璃与雨刮", number: "风窗与雨刮系统", parts: "前挡风玻璃、雨刮臂总成、喷水电机", img: "https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp" },
+    { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "后视镜总成", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/real-mirror.jpg" },
+    { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "车身外饰件组", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/real-exterior.jpg" },
+    { key: "dash", name: "仪表台与空调", part: "仪表台与暖风空调", number: "仪表台总成", parts: "仪表台骨架、组合开关、暖风箱与冷凝器", img: "https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp" },
+    { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "座椅与内饰组", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "https://truck-atlas-review-7c4m.vercel.app/images/cab-interior-photo.webp" },
+    { key: "susp", name: "悬置与举升", part: "前后悬置与液压举升", number: "悬置举升总成", parts: "前后悬置气囊、驾驶室液压举升泵与油缸", img: "https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp" }
+  ];
+  const STEER_CATS = [
+    { key: "ctrl", name: "转向操纵", part: "转向操纵装置总成", number: "AC95254701012", parts: "转向盘、转向管柱总成", img: "https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp" },
+    { key: "assist", name: "转向助力", part: "转向助力油泵与转向机", number: "WG9725471016", parts: "转向机、转向助力油泵、高压油管与油罐", img: "https://truck-atlas-review-7c4m.vercel.app/banner-assets/pump.webp" },
+    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/parts-hinge-bolts.jpg" }
+  ];
+
+  const fly = document.createElement("section");
+  fly.className = "obb-flyout";
+  fly.id = "obbFlyout";
+  header.appendChild(fly);
+
+  let activeType = "", activeModel = "NX", activeIdx = 0, closeTimer = 0;
+
+  function itemUrl(idx) {
+    if (activeType === "steer") return "./product-steering.html";
+    if (activeModel === "NX" && idx === 0) return "./product-nx-cab.html";
+    return `./cab.html?series=${activeModel.toLowerCase()}&cat=${CAB_CATS[idx].key}`;
+  }
+  function renderDetail() {
+    const list = activeType === "cab" ? CAB_CATS : STEER_CATS;
+    const item = list[activeIdx] || list[0];
+    const d = fly.querySelector(".obb-fly-detail");
+    const h = fly.querySelector(".obb-fly-hint");
+    if (d) d.innerHTML = `<img src="${item.img}" alt="${item.part}" /><div><small>${activeType === "steer" ? "NX / WD615" : activeModel + " 驾驶室"}</small><h4>${item.part}</h4><span class="mono" style="font-size:12px;color:var(--muted)">${item.number}</span></div>`;
+    if (h) h.textContent = item.parts;
+  }
+  function renderMenu() {
+    const isCab = activeType === "cab";
+    const list = isCab ? CAB_CATS : STEER_CATS;
+    fly.innerHTML = `<div class="container"><div class="obb-fly-top"><span>${isCab ? "驾驶室目录" : "转向系统目录"}</span><button type="button" class="obb-fly-close">收起 ×</button></div><div class="obb-fly-grid"><div class="obb-fly-left"><h3>${isCab ? "选择车系" : "转向系统"}</h3>${isCab ? `<div class="obb-model-tabs">${CAB_MODELS.map(m => `<a href="./cab.html?series=${m.toLowerCase()}" data-m="${m}" aria-pressed="${m === activeModel}">${m} <span>→</span></a>`).join("")}</div>` : `<p style="font-size:13px;color:var(--muted)">NX / WD615 底盘转向装置</p>`}</div><div><div style="font-size:16px;font-weight:800;margin-bottom:10px">${isCab ? activeModel + " 驾驶室 · 八大分类" : "转向总成 · 三个分组"}</div><div class="obb-cat-list">${list.map((g, i) => `<a href="${itemUrl(i)}" data-i="${i}" aria-pressed="${i === activeIdx}">${g.name}<span>›</span></a>`).join("")}</div><p class="obb-fly-hint"></p></div><div class="obb-fly-detail"></div></div></div>`;
+    renderDetail();
+    fly.querySelector(".obb-fly-close").onclick = () => header.classList.remove("menu-open");
+  }
+  function openMenu(t) {
+    clearTimeout(closeTimer);
+    if (activeType !== t) { activeType = t; activeIdx = 0; renderMenu(); }
+    header.classList.add("menu-open");
+  }
+  cabLink.addEventListener("pointerenter", () => openMenu("cab"));
+  steerLink.addEventListener("pointerenter", () => openMenu("steer"));
+  header.addEventListener("pointerleave", () => { closeTimer = setTimeout(() => header.classList.remove("menu-open"), 160); });
+  header.addEventListener("pointerenter", () => clearTimeout(closeTimer));
+  fly.addEventListener("pointerover", e => {
+    const mBtn = e.target.closest("[data-m]");
+    if (mBtn && mBtn.dataset.m !== activeModel) { activeModel = mBtn.dataset.m; activeIdx = 0; renderMenu(); return; }
+    const cBtn = e.target.closest("[data-i]");
+    if (cBtn && Number(cBtn.dataset.i) !== activeIdx) {
+      activeIdx = Number(cBtn.dataset.i);
+      fly.querySelectorAll("[data-i]").forEach((el, k) => el.setAttribute("aria-pressed", String(k === activeIdx)));
+      renderDetail();
+    }
+  });
+});
