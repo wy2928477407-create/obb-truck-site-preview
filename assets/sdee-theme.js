@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STEER_CATS = [
     { key: "ctrl", name: "转向操纵", part: "转向操纵装置总成", number: "AC95254701012", parts: "转向盘、转向管柱总成", img: "./assets/nx-official-dash.jpg" },
     { key: "assist", name: "转向助力", part: "转向助力油泵与转向机", number: "WG9725471016", parts: "转向机、转向助力油泵、高压油管与油罐", img: "https://truck-atlas-review-7c4m.vercel.app/banner-assets/pump.webp" },
-    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/real-hands-assembly.jpg" }
+    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/real-workshop-line.jpg" }
   ];
 
   const fly = document.createElement("section");
@@ -190,28 +190,45 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-// SDEE 同款右侧悬浮联系栏自动挂载
+// SDEE 原版无边框右侧悬浮联系栏自动挂载
 document.addEventListener("DOMContentLoaded", () => {
   if (document.getElementById("sdeeFloatBar")) return;
-  const bar = document.createElement("aside");
-  bar.id = "sdeeFloatBar";
-  bar.className = "sdee-float-bar";
-  bar.setAttribute("aria-label", "快捷联系");
-  bar.innerHTML = `
-    <a class="float-btn fb-wa" href="./contact.html" data-tip="WhatsApp 联系" aria-label="WhatsApp">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-    </a>
-    <a class="float-btn fb-mail" href="./contact.html" data-tip="邮箱留言" aria-label="邮箱">
-      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
-    </a>
-    <a class="float-btn fb-phone" href="./contact.html" data-tip="电话联系" aria-label="电话">
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-    </a>
-    <button class="float-btn fb-top" id="fbTopBtn" type="button" data-tip="返回顶部" aria-label="返回顶部" hidden>
-      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
+  const dock = document.createElement("aside");
+  dock.id = "sdeeFloatBar";
+  dock.className = "contact-dock";
+  dock.setAttribute("aria-label", "快捷联系");
+  dock.innerHTML = `
+    <ul class="dock-list">
+      <li data-channel="whatsapp">
+        <a href="./contact.html" aria-label="WhatsApp 沟通">
+          <span class="dock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+          </span>
+          <span class="dock-detail"><strong>WhatsApp</strong><span>+86 156 6267 8890</span></span>
+        </a>
+      </li>
+      <li data-channel="mail">
+        <a href="mailto:sales@obbparts.com" aria-label="邮箱联系">
+          <span class="dock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+          </span>
+          <span class="dock-detail"><strong>Email</strong><span>sales@obbparts.com</span></span>
+        </a>
+      </li>
+      <li data-channel="phone">
+        <a href="tel:+8615662678890" aria-label="电话联系">
+          <span class="dock-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+          </span>
+          <span class="dock-detail"><strong>Phone</strong><span>+86 156 6267 8890</span></span>
+        </a>
+      </li>
+    </ul>
+    <button class="dock-top" id="fbTopBtn" type="button" aria-label="返回顶部" hidden>
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
     </button>
   `;
-  document.body.appendChild(bar);
+  document.body.appendChild(dock);
   const topBtn = document.getElementById("fbTopBtn");
   window.addEventListener("scroll", () => {
     topBtn.hidden = window.scrollY < 280;
