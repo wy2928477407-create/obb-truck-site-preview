@@ -263,6 +263,40 @@ button, input, textarea, select { font-family: inherit; }
 }
 .copy-pill:hover { border-color: var(--blue); color: var(--blue); }
 .copy-pill.is-copied { background: #ecfdf5; border-color: #10b981; color: #047857; }
+.pdp-contact-row {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  padding-bottom: 16px;
+  margin-bottom: 16px;
+  border-bottom: 1px solid var(--border);
+}
+.btn-wa {
+  height: 38px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #16a34a;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.btn-wa:hover { background: #15803d; }
+.btn-email {
+  height: 38px;
+  padding: 0 18px;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  background: #0284c7;
+  color: #ffffff;
+  border-radius: 999px;
+  font-size: 13.5px;
+  font-weight: 600;
+}
+.btn-email:hover { background: #0369a1; }
 .pdp-actions { display: flex; gap: 12px; flex-wrap: wrap; }
 
 /* SDEE 规整表格 */

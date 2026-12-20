@@ -127,7 +127,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const CAB_MODELS = ["NX", "TX", "MAX"];
   const CAB_CATS = [
-    { key: "body", name: "驾驶室本体", part: "驾驶室本体带车门", number: "AZ1771100004", parts: "涂漆驾驶室本体、带车门驾驶室本体", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" },
+    { key: "body", name: "驾驶室本体", part: "驾驶室本体带车门", number: "AZ1771100004", parts: "涂漆驾驶室本体、带车门驾驶室本体", img: "./assets/nx-real-r45.jpg" },
     { key: "door", name: "车门与附件", part: "车门总成与四处铰链", number: "AZ1771210011 / 0012", parts: "左右车门、门铰链、门锁与玻璃升降器", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
     { key: "glass", name: "风窗与雨刮", part: "前挡风玻璃与雨刮", number: "风窗与雨刮系统", parts: "前挡风玻璃、雨刮臂总成、喷水电机", img: "https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp" },
     { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "后视镜总成", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/real-mirror.jpg" },

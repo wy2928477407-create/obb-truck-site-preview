@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>驾驶室产品目录｜欧百博 OBB</title>
-  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261220" />
+  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261220b" />
   <style>
     .catalog-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
     .filter-box {
@@ -52,7 +52,7 @@
       <section class="section-card">
         <div class="section-bar">
           <span class="section-bar-title">驾驶室产品目录（HOWO NX / TX / MAX · 八大系统）</span>
-          <span class="section-bar-sub mono" id="resultCount">共 24 项产品</span>
+          <span class="section-bar-sub mono" id="resultCount">共 8 项产品</span>
         </div>
         <div class="section-body">
           <div class="catalog-grid">
@@ -60,10 +60,9 @@
               <div>
                 <h3>按车系筛选</h3>
                 <div class="f-list" id="seriesFilter">
-                  <button class="f-btn is-active" type="button" data-series="all">全部车系 <span>24</span></button>
-                  <button class="f-btn" type="button" data-series="nx">HOWO NX <span>8</span></button>
-                  <button class="f-btn" type="button" data-series="tx">HOWO TX <span>8</span></button>
-                  <button class="f-btn" type="button" data-series="max">HOWO MAX <span>8</span></button>
+                  <button class="f-btn is-active" type="button" data-series="nx">HOWO NX（主推现货） <span>8</span></button>
+                  <button class="f-btn" type="button" data-series="tx">HOWO TX（即将上线） <span>1</span></button>
+                  <button class="f-btn" type="button" data-series="max">HOWO MAX（即将上线） <span>1</span></button>
                 </div>
               </div>
               <div>
@@ -97,10 +96,10 @@
     </div>
   </footer>
 
-  <script src="./assets/sdee-theme.js?v=20261220"></script>
+  <script src="./assets/sdee-theme.js?v=20261220b"></script>
   <script>
     const PRODUCTS = [
-      { series:"nx", cat:"body", tag:"HOWO NX · 01 驾驶室本体", title:"NX 驾驶室本体带车门", code:"AZ1771100004 · 含 10 项组件", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp", href:"./product-nx-cab.html" },
+      { series:"nx", cat:"body", tag:"HOWO NX · 01 驾驶室本体", title:"NX 驾驶室本体带车门", code:"AZ1771100004 · 含 10 项组件", img:"./assets/nx-real-r45.jpg", href:"./product-nx-cab.html" },
       { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 左右车门总成与四处铰链", code:"AZ1771210011 / 0012", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp", href:"./product-nx-cab.html#components" },
       { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 前挡风玻璃与雨刮电机", code:"风窗与雨刮系统", img:"https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp", href:"./product-nx-cab.html" },
       { series:"nx", cat:"mirror", tag:"HOWO NX · 04 后视镜系统", title:"NX 车门镜、广角镜与下视镜", code:"后视镜总成", img:"./assets/real-mirror.jpg", href:"./product-nx-cab.html" },
@@ -109,33 +108,19 @@
       { series:"nx", cat:"seat", tag:"HOWO NX · 07 座椅与内饰", title:"NX 气囊座椅、卧铺与内饰", code:"座椅与内饰总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-interior-photo.webp", href:"./product-nx-cab.html" },
       { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 前后悬置气囊与举升泵", code:"悬置与液压举升系统", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp", href:"./product-nx-cab.html" },
 
-      { series:"tx", cat:"body", tag:"HOWO TX · 01 驾驶室本体", title:"TX 驾驶室总成（带车门）", code:"TX 系列 · 白车身与总成", img:"./assets/banner-howo-real-1.jpg", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"door", tag:"HOWO TX · 02 车门与附件", title:"TX 左右车门总成与门铰链", code:"TX 车门与升降器组", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/left-door.webp", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"glass", tag:"HOWO TX · 03 风窗与雨刮", title:"TX 前风窗玻璃与雨刮连杆", code:"TX 风窗与雨刮总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"mirror", tag:"HOWO TX · 04 后视镜系统", title:"TX 电加热主镜与补盲镜", code:"TX 后视镜总成", img:"./assets/real-mirror.jpg", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"exterior", tag:"HOWO TX · 05 车身外饰件", title:"TX 前面罩与保险杠踏板", code:"TX 外饰总成", img:"./assets/real-exterior.jpg", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"dash", tag:"HOWO TX · 06 仪表台与空调", title:"TX 仪表台骨架与空调总成", code:"TX 仪表与空调组", img:"https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"seat", tag:"HOWO TX · 07 座椅与内饰", title:"TX 气囊座椅与双卧铺内饰", code:"TX 座舱内饰总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-interior-photo.webp", href:"./product-tx-cab.html" },
-      { series:"tx", cat:"susp", tag:"HOWO TX · 08 悬置与举升", title:"TX 驾驶室悬置与举升泵", code:"TX 悬置与举升装置", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp", href:"./product-tx-cab.html" },
-
-      { series:"max", cat:"body", tag:"HOWO MAX · 01 驾驶室本体", title:"MAX 高顶/平顶驾驶室总成", code:"MAX 系列 · 壳体与车门", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", href:"./product-max-cab.html" },
-      { series:"max", cat:"door", tag:"HOWO MAX · 02 车门与附件", title:"MAX 左右车门与门锁机构", code:"MAX 车门壳体与铰链", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp", href:"./product-max-cab.html" },
-      { series:"max", cat:"glass", tag:"HOWO MAX · 03 风窗与雨刮", title:"MAX 前风窗玻璃与雨刮系统", code:"MAX 风窗与雨刮总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp", href:"./product-max-cab.html" },
-      { series:"max", cat:"mirror", tag:"HOWO MAX · 04 后视镜系统", title:"MAX 一体式后视镜与下视镜", code:"MAX 电动后视镜组", img:"./assets/real-mirror.jpg", href:"./product-max-cab.html" },
-      { series:"max", cat:"exterior", tag:"HOWO MAX · 05 车身外饰件", title:"MAX 前中网、保险杠与挡泥板", code:"MAX 外饰包角与踏板", img:"./assets/real-exterior.jpg", href:"./product-max-cab.html" },
-      { series:"max", cat:"dash", tag:"HOWO MAX · 06 仪表台与空调", title:"MAX 环抱式仪表台与空调", code:"MAX 仪表与暖风箱", img:"https://truck-atlas-review-7c4m.vercel.app/images/dash-photo.webp", href:"./product-max-cab.html" },
-      { series:"max", cat:"seat", tag:"HOWO MAX · 07 座椅与内饰", title:"MAX 豪华气囊座椅与卧铺", code:"MAX 座舱内饰套件", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-interior-photo.webp", href:"./product-max-cab.html" },
-      { series:"max", cat:"susp", tag:"HOWO MAX · 08 悬置与举升", title:"MAX 前后悬置气囊与油缸", code:"MAX 悬置与举升总成", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp", href:"./product-max-cab.html" }
+      { series:"tx", cat:"body", tag:"HOWO TX · 清单陆续上线中", title:"TX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"./assets/banner-howo-real-1.jpg", href:"./product-tx-cab.html" },
+      { series:"max", cat:"body", tag:"HOWO MAX · 清单陆续上线中", title:"MAX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", href:"./product-max-cab.html" }
     ];
 
     const params = new URLSearchParams(location.search);
-    let curSeries = params.get("series") || "all";
+    let curSeries = params.get("series") || "nx";
     let curCat = params.get("cat") || "all";
     document.querySelectorAll("#seriesFilter .f-btn").forEach(x => x.classList.toggle("is-active", x.dataset.series === curSeries));
     document.querySelectorAll("#catFilter .f-btn").forEach(x => x.classList.toggle("is-active", x.dataset.cat === curCat));
 
     function render() {
-      const list = PRODUCTS.filter(p => (curSeries === "all" || p.series === curSeries) && (curCat === "all" || p.cat === curCat));
+      let list = PRODUCTS.filter(p => (curSeries === "all" || p.series === curSeries) && (curCat === "all" || p.cat === curCat));
+      if (!list.length && curSeries !== "nx") list = PRODUCTS.filter(p => p.series === curSeries);
       document.getElementById("resultCount").textContent = `共 ${list.length} 项产品`;
       document.getElementById("prodGrid").innerHTML = list.map(p => `
         <a class="photo-card" href="${p.href}">
