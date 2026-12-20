@@ -131,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { key: "door", name: "车门与附件", part: "车门总成与四处铰链", number: "AZ1771210011 / 0012", parts: "左右车门、门铰链、门锁与玻璃升降器", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
     { key: "glass", name: "风窗与雨刮", part: "前挡风玻璃与雨刮", number: "风窗与雨刮系统", parts: "前挡风玻璃、雨刮臂总成、喷水电机", img: "https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp" },
     { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "后视镜总成", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/nx-official-door.jpg" },
-    { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "车身外饰件组", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/real-exterior.jpg" },
+    { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "车身外饰件组", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/nx-real-front.jpg" },
     { key: "dash", name: "仪表台与空调", part: "仪表台与暖风空调", number: "仪表台总成", parts: "仪表台骨架、组合开关、暖风箱与冷凝器", img: "./assets/nx-official-dash.jpg" },
     { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "座椅与内饰组", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "./assets/nx-official-seat.jpg" },
     { key: "susp", name: "悬置与举升", part: "前后悬置与液压举升", number: "悬置举升总成", parts: "前后悬置气囊、驾驶室液压举升泵与油缸", img: "https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp" }
@@ -139,7 +139,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const STEER_CATS = [
     { key: "ctrl", name: "转向操纵", part: "转向操纵装置总成", number: "AC95254701012", parts: "转向盘、转向管柱总成", img: "./assets/nx-official-dash.jpg" },
     { key: "assist", name: "转向助力", part: "转向助力油泵与转向机", number: "WG9725471016", parts: "转向机、转向助力油泵、高压油管与油罐", img: "https://truck-atlas-review-7c4m.vercel.app/banner-assets/pump.webp" },
-    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/parts-hinge-bolts.jpg" }
+    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/real-hands-assembly.jpg" }
   ];
 
   const fly = document.createElement("section");
@@ -188,4 +188,33 @@ document.addEventListener("DOMContentLoaded", () => {
       renderDetail();
     }
   });
+});
+
+// SDEE 同款右侧悬浮联系栏自动挂载
+document.addEventListener("DOMContentLoaded", () => {
+  if (document.getElementById("sdeeFloatBar")) return;
+  const bar = document.createElement("aside");
+  bar.id = "sdeeFloatBar";
+  bar.className = "sdee-float-bar";
+  bar.setAttribute("aria-label", "快捷联系");
+  bar.innerHTML = `
+    <a class="float-btn fb-wa" href="./contact.html" data-tip="WhatsApp 联系" aria-label="WhatsApp">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+    </a>
+    <a class="float-btn fb-mail" href="./contact.html" data-tip="邮箱留言" aria-label="邮箱">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+    </a>
+    <a class="float-btn fb-phone" href="./contact.html" data-tip="电话联系" aria-label="电话">
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+    </a>
+    <button class="float-btn fb-top" id="fbTopBtn" type="button" data-tip="返回顶部" aria-label="返回顶部" hidden>
+      <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m18 15-6-6-6 6"/></svg>
+    </button>
+  `;
+  document.body.appendChild(bar);
+  const topBtn = document.getElementById("fbTopBtn");
+  window.addEventListener("scroll", () => {
+    topBtn.hidden = window.scrollY < 280;
+  }, { passive: true });
+  topBtn.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
 });
