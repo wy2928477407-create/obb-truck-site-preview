@@ -636,3 +636,9 @@ button, input, textarea, select { font-family: inherit; }
   color: #ffffff;
 }
 .dock-top[hidden] { display: none; }
+.photo-card img.img-contain,
+.sys-card-img img.img-contain {
+  object-fit: contain;
+  background: #ffffff;
+  padding: 12px;
+}

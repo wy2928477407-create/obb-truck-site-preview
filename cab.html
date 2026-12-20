@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>驾驶室产品目录｜欧百博 OBB</title>
-  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261221b" />
+  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261221c" />
   <style>
     .catalog-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
     .filter-box {
@@ -96,20 +96,20 @@
     </div>
   </footer>
 
-  <script src="./assets/sdee-theme.js?v=20261221b"></script>
+  <script src="./assets/sdee-theme.js?v=20261221c"></script>
   <script>
     const PRODUCTS = [
-      { series:"nx", cat:"body", tag:"HOWO NX · 01 驾驶室本体", title:"NX 驾驶室本体带车门", code:"AZ1771100004 · 含 10 项组件", img:"./assets/nx-official-1.jpg", href:"./product-nx-cab.html" },
-      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 左右车门总成与四处铰链", code:"AZ1771210011 / 0012", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp", href:"./product-nx-cab.html#components" },
-      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 前挡风玻璃与雨刮电机", code:"风窗与雨刮系统", img:"https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp", href:"./product-nx-cab.html" },
-      { series:"nx", cat:"mirror", tag:"HOWO NX · 04 后视镜系统", title:"NX 车门镜、广角镜与下视镜", code:"后视镜总成", img:"./assets/nx-official-door.jpg", href:"./product-nx-cab.html" },
-      { series:"nx", cat:"exterior", tag:"HOWO NX · 05 车身外饰件", title:"NX 前面罩、保险杠与挡泥板", code:"NX 外饰件组", img:"./assets/nx-official-dump.jpg", href:"./product-nx-cab.html" },
-      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 仪表台总成与暖风空调", code:"仪表台与空调系统", img:"./assets/nx-official-dash.jpg", href:"./product-nx-cab.html" },
-      { series:"nx", cat:"seat", tag:"HOWO NX · 07 座椅与内饰", title:"NX 气囊座椅、卧铺与内饰", code:"座椅与内饰总成", img:"./assets/nx-official-seat.jpg", href:"./product-nx-cab.html" },
-      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 前后悬置气囊与举升泵", code:"悬置与液压举升系统", img:"https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp", href:"./product-nx-cab.html" },
+      { series:"nx", cat:"body", tag:"HOWO NX · 01 驾驶室本体", title:"NX 驾驶室本体带车门", code:"AZ1771100004 · 含 10 项组件", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp", contain:false, href:"./product-nx-cab.html" },
+      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 左右车门总成与四处铰链", code:"AZ1771210011 / 0012 · 810W62690", img:"./assets/parts/door-hinge.webp", contain:true, href:"./product-nx-cab.html#components" },
+      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 前挡风玻璃与雨刮电机", code:"WG1671740012 · 风窗雨刮系统", img:"./assets/parts/windshield-glass.webp", contain:true, href:"./product-nx-cab.html" },
+      { series:"nx", cat:"mirror", tag:"HOWO NX · 04 后视镜系统", title:"NX 车门镜、广角镜与下视镜", code:"WG1642770001 · 组合后视镜", img:"./assets/parts/mirror-assembly.webp", contain:false, href:"./product-nx-cab.html" },
+      { series:"nx", cat:"exterior", tag:"HOWO NX · 05 车身外饰件", title:"NX 前面罩、保险杠与挡泥板", code:"WG1664112061 / WG1642241021", img:"./assets/parts/front-grille.webp", contain:true, href:"./product-nx-cab.html" },
+      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 仪表台总成与暖风鼓风机", code:"AZ16D016000069 / WG1671820032", img:"./assets/parts/ac-blower.jpg", contain:true, href:"./product-nx-cab.html" },
+      { series:"nx", cat:"seat", tag:"HOWO NX · 07 座椅与内饰", title:"NX 气囊座椅、卧铺与内饰", code:"712-62307-6220 · 座椅总成", img:"./assets/parts/air-seat.webp", contain:false, href:"./product-nx-cab.html" },
+      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 前后悬置气囊与液压举升泵", code:"WG9719820001 / WG9719820002", img:"./assets/parts/cab-tilt-pump.jpg", contain:true, href:"./product-nx-cab.html" },
 
-      { series:"tx", cat:"body", tag:"HOWO TX · 清单陆续上线中", title:"TX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"./assets/banner-howo-real-1.jpg", href:"./product-tx-cab.html" },
-      { series:"max", cat:"body", tag:"HOWO MAX · 清单陆续上线中", title:"MAX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", href:"./product-max-cab.html" }
+      { series:"tx", cat:"body", tag:"HOWO TX · 清单陆续上线中", title:"TX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"./assets/parts/cab-assembly.webp", contain:false, href:"./product-tx-cab.html" },
+      { series:"max", cat:"body", tag:"HOWO MAX · 清单陆续上线中", title:"MAX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", contain:false, href:"./product-max-cab.html" }
     ];
 
     const params = new URLSearchParams(location.search);
@@ -124,7 +124,7 @@
       document.getElementById("resultCount").textContent = `共 ${list.length} 项产品`;
       document.getElementById("prodGrid").innerHTML = list.map(p => `
         <a class="photo-card" href="${p.href}">
-          <img src="${p.img}" alt="${p.title}" />
+          <img class="${p.contain ? 'img-contain' : ''}" src="${p.img}" alt="${p.title}" />
           <div class="photo-card-body">
             <div style="font-size:11.5px;font-weight:700;color:var(--blue);margin-bottom:3px">${p.tag}</div>
             <strong>${p.title}</strong>

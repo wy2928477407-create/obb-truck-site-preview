@@ -127,19 +127,19 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const CAB_MODELS = ["NX", "TX", "MAX"];
   const CAB_CATS = [
-    { key: "body", name: "驾驶室本体", part: "驾驶室本体带车门", number: "AZ1771100004", parts: "涂漆驾驶室本体、带车门驾驶室本体", img: "./assets/nx-official-1.jpg" },
-    { key: "door", name: "车门与附件", part: "车门总成与四处铰链", number: "AZ1771210011 / 0012", parts: "左右车门、门铰链、门锁与玻璃升降器", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/right-door.webp" },
-    { key: "glass", name: "风窗与雨刮", part: "前挡风玻璃与雨刮", number: "风窗与雨刮系统", parts: "前挡风玻璃、雨刮臂总成、喷水电机", img: "https://truck-atlas-review-7c4m.vercel.app/images/mirror-photo.webp" },
-    { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "后视镜总成", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/nx-official-door.jpg" },
-    { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "车身外饰件组", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/nx-real-front.jpg" },
-    { key: "dash", name: "仪表台与空调", part: "仪表台与暖风空调", number: "仪表台总成", parts: "仪表台骨架、组合开关、暖风箱与冷凝器", img: "./assets/nx-official-dash.jpg" },
-    { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "座椅与内饰组", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "./assets/nx-official-seat.jpg" },
-    { key: "susp", name: "悬置与举升", part: "前后悬置与液压举升", number: "悬置举升总成", parts: "前后悬置气囊、驾驶室液压举升泵与油缸", img: "https://truck-atlas-review-7c4m.vercel.app/images/cab-tilt-photo.webp" }
+    { key: "body", name: "驾驶室本体", part: "驾驶室本体带车门", number: "AZ1771100004", parts: "涂漆驾驶室本体、带车门驾驶室本体", img: "https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp" },
+    { key: "door", name: "车门与附件", part: "车门总成与四处铰链", number: "AZ1771210011 / 0012", parts: "左右车门、门铰链、门锁与玻璃升降器", img: "./assets/parts/door-hinge.webp" },
+    { key: "glass", name: "风窗与雨刮", part: "前挡风玻璃与雨刮", number: "WG1671740012", parts: "前挡风玻璃、雨刮臂总成、雨刮电机", img: "./assets/parts/windshield-glass.webp" },
+    { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "WG1642770001", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/parts/mirror-assembly.webp" },
+    { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "WG1664112061", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/parts/front-grille.webp" },
+    { key: "dash", name: "仪表台与空调", part: "仪表台与暖风空调", number: "WG1671820032", parts: "仪表台骨架、组合开关、暖风鼓风机与冷凝器", img: "./assets/parts/ac-blower.jpg" },
+    { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "712-62307-6220", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "./assets/parts/air-seat.webp" },
+    { key: "susp", name: "悬置与举升", part: "前后悬置与液压举升", number: "WG9719820001", parts: "前后悬置气囊、驾驶室液压举升泵与油缸", img: "./assets/parts/cab-tilt-pump.jpg" }
   ];
   const STEER_CATS = [
-    { key: "ctrl", name: "转向操纵", part: "转向操纵装置总成", number: "AC95254701012", parts: "转向盘、转向管柱总成", img: "./assets/nx-official-dash.jpg" },
-    { key: "assist", name: "转向助力", part: "转向助力油泵与转向机", number: "WG9725471016", parts: "转向机、转向助力油泵、高压油管与油罐", img: "https://truck-atlas-review-7c4m.vercel.app/banner-assets/pump.webp" },
-    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "转向杆系总成", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/real-workshop-line.jpg" }
+    { key: "ctrl", name: "转向操纵", part: "转向机总成", number: "WG9725478228", parts: "转向机总成、转向盘、转向管柱总成", img: "./assets/parts/steering-gear.webp" },
+    { key: "assist", name: "转向助力", part: "转向助力油泵", number: "WG9725471016", parts: "转向助力油泵、高压油管与油罐", img: "./assets/parts/steering-pump.webp" },
+    { key: "rod", name: "转向杆系", part: "转向直拉杆与球头", number: "AZ9719430010", parts: "转向垂臂、直拉杆、横拉杆与球头组件", img: "./assets/parts/steering-drag-link.webp" }
   ];
 
   const fly = document.createElement("section");
