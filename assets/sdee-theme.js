@@ -35,13 +35,34 @@ window.initSdeeProductPage = function (cfg) {
         <td><span class="code-tag mono">${p.code}</span></td>
         <td class="mono" style="font-weight:700">${p.qty}</td>
         <td>${p.pos}</td>
-        <td style="text-align:right">
-          <button class="t-btn" type="button" data-zoom-src="${p.img}" data-zoom-title="${p.seq}. ${p.name}（${p.code}）">看图</button>
-          <button class="t-btn" type="button" data-lead-code="${p.code}" data-lead-name="${p.name}">带入留言</button>
+        <td style="text-align:right;white-space:nowrap">
+          <button class="t-btn" type="button" data-focus-code="${p.code}">单品页</button>
+          <button class="t-btn" type="button" data-zoom-src="${p.img}" data-zoom-title="${p.seq}. ${p.name}（${p.code}）">大图</button>
+          <button class="t-btn" type="button" data-lead-code="${p.code}" data-lead-name="${p.name}">留言</button>
         </td>
       </tr>
     `).join("");
   }
+
+  function focusPart(code, scrollTop) {
+    const p = parts.find(x => x.code.toLowerCase() === String(code || "").trim().toLowerCase());
+    if (!p) return;
+    const h1 = document.querySelector(".pdp-info h1");
+    const sum = document.querySelector(".pdp-summary");
+    const mainImg = document.getElementById("mainImg");
+    const lead = document.getElementById("leadCodeInput");
+    const firstVal = document.querySelector(".kv-table .kv-row:first-child strong .mono");
+    const firstCopy = document.querySelector(".kv-table .kv-row:first-child .copy-pill");
+    if (h1) h1.textContent = p.name;
+    if (sum) sum.textContent = `所属总成：${cfg.assemblyTitle} · 安装位置：${p.pos} · 配套用量：${p.qty}`;
+    if (mainImg && p.img) { mainImg.src = p.img; mainImg.alt = p.name; }
+    if (firstVal) firstVal.textContent = p.code;
+    if (firstCopy) firstCopy.dataset.copy = p.code;
+    if (lead) lead.value = p.code;
+    if (scrollTop) window.scrollTo({ top: 0, behavior: "smooth" });
+  }
+  const urlPart = new URLSearchParams(location.search).get("part");
+  if (urlPart) focusPart(urlPart, false);
 
   document.querySelectorAll(".f-pill").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -58,6 +79,8 @@ window.initSdeeProductPage = function (cfg) {
   }
 
   document.addEventListener("click", e => {
+    const f = e.target.closest("[data-focus-code]");
+    if (f) { focusPart(f.dataset.focusCode, true); return; }
     const z = e.target.closest("[data-zoom-src]");
     if (z) { openLightbox(z.dataset.zoomSrc, z.dataset.zoomTitle); return; }
     const l = e.target.closest("[data-lead-code]");
@@ -133,7 +156,7 @@ document.addEventListener("DOMContentLoaded", () => {
     { key: "mirror", name: "后视镜", part: "外后视镜与下视镜", number: "WG1642770001", parts: "左右主镜、广角镜、补盲镜与支架", img: "./assets/parts/mirror-assembly.webp" },
     { key: "exterior", name: "车身外饰", part: "前面罩与保险杠套件", number: "WG1664112061", parts: "前面罩、保险杠、轮眉挡泥板与踏板", img: "./assets/parts/front-grille.webp" },
     { key: "dash", name: "仪表台与空调", part: "仪表台与暖风空调", number: "WG1671820032", parts: "仪表台骨架、组合开关、暖风鼓风机与冷凝器", img: "./assets/parts/ac-blower.jpg" },
-    { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "712-62307-6220", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "./assets/parts/air-seat.webp" },
+    { key: "seat", name: "座椅与内饰", part: "气囊座椅与卧铺内饰", number: "712-62307-6220", parts: "气囊座椅、卧铺总成、顶棚内饰与地板垫", img: "./assets/parts/air-seat-clean.webp" },
     { key: "susp", name: "悬置与举升", part: "前后悬置与液压举升", number: "WG9719820001", parts: "前后悬置气囊、驾驶室液压举升泵与油缸", img: "./assets/parts/cab-tilt-pump.jpg" }
   ];
   const STEER_CATS = [

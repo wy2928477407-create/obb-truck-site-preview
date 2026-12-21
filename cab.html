@@ -4,7 +4,7 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>驾驶室产品目录｜欧百博 OBB</title>
-  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261221d" />
+  <link rel="stylesheet" href="./assets/sdee-theme.css?v=20261221e" />
   <style>
     .catalog-grid { display: grid; grid-template-columns: 240px minmax(0, 1fr); gap: 22px; align-items: start; }
     .filter-box {
@@ -96,17 +96,41 @@
     </div>
   </footer>
 
-  <script src="./assets/sdee-theme.js?v=20261221d"></script>
+  <script src="./assets/sdee-theme.js?v=20261221e"></script>
   <script>
     const PRODUCTS = [
+      // 01 驾驶室本体
       { series:"nx", cat:"body", tag:"HOWO NX · 01 驾驶室本体", title:"NX 驾驶室本体带车门", code:"AZ1771100004 · 含 10 项组件", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-front-left.webp", contain:false, href:"./product-nx-cab.html" },
-      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 左右车门总成与四处铰链", code:"AZ1771210011 / 0012 · 810W62690", img:"./assets/parts/door-hinge.webp", contain:true, href:"./product-nx-door.html" },
-      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 前挡风玻璃与雨刮电机", code:"WG1671740012 · 风窗雨刮系统", img:"./assets/parts/windshield-glass.webp", contain:true, href:"./product-nx-glass.html" },
-      { series:"nx", cat:"mirror", tag:"HOWO NX · 04 后视镜系统", title:"NX 车门镜、广角镜与下视镜", code:"WG1642770001 · 组合后视镜", img:"./assets/parts/mirror-assembly.webp", contain:false, href:"./product-nx-mirror.html" },
-      { series:"nx", cat:"exterior", tag:"HOWO NX · 05 车身外饰件", title:"NX 前面罩、保险杠与挡泥板", code:"WG1664112061 / WG1642241021", img:"./assets/parts/front-grille.webp", contain:true, href:"./product-nx-exterior.html" },
-      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 仪表台总成与暖风鼓风机", code:"AZ16D016000069 / WG1671820032", img:"./assets/parts/ac-blower.jpg", contain:true, href:"./product-nx-dash.html" },
-      { series:"nx", cat:"seat", tag:"HOWO NX · 07 座椅与内饰", title:"NX 气囊座椅、卧铺与内饰", code:"712-62307-6220 · 座椅总成", img:"./assets/parts/air-seat.webp", contain:false, href:"./product-nx-seat.html" },
-      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 前后悬置气囊与液压举升泵", code:"WG9719820001 / WG9719820002", img:"./assets/parts/cab-tilt-pump.jpg", contain:true, href:"./product-nx-susp.html" },
+      { series:"nx", cat:"body", tag:"HOWO NX · 01 驾驶室本体", title:"NX 白车身壳体总成（右置）", code:"AZ1771180004 · 电泳底漆", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", contain:false, href:"./product-nx-cab.html?part=AZ1771180004" },
+      // 02 车门与附件
+      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 右车门总成（含门框）", code:"AZ1771210012 · 车门总成", img:"./assets/parts/door-assembly.webp", contain:true, href:"./product-nx-door.html?part=AZ1771210012" },
+      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 车门上下镀锌铰链总成", code:"810W62690-6051 · 四处铰链", img:"./assets/parts/door-hinge.webp", contain:true, href:"./product-nx-door.html?part=810W62690-6051" },
+      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 车门门锁块总成", code:"WG1642340013 · 左右门锁", img:"./assets/parts/door-lock.jpg", contain:true, href:"./product-nx-door.html?part=WG1642340013" },
+      { series:"nx", cat:"door", tag:"HOWO NX · 02 车门与附件", title:"NX 电动玻璃升降器总成", code:"WG1642330103 · 升降机构", img:"./assets/parts/window-lifter.webp", contain:true, href:"./product-nx-door.html?part=WG1642330103" },
+      // 03 风窗与雨刮
+      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 前挡风夹层安全玻璃", code:"WG1671710001 · 带防眩遮阳带", img:"./assets/parts/windshield-glass.webp", contain:true, href:"./product-nx-glass.html?part=WG1671710001" },
+      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 24V 雨刮电机总成", code:"WG1671740012 · 双速重载", img:"./assets/parts/wiper-motor.webp", contain:true, href:"./product-nx-glass.html?part=WG1671740012" },
+      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 雨刮联动杆总成", code:"WG1646741001 · 含支架", img:"./assets/parts/wiper-linkage.webp", contain:true, href:"./product-nx-glass.html?part=WG1646741001" },
+      { series:"nx", cat:"glass", tag:"HOWO NX · 03 风窗与雨刮", title:"NX 雨刮臂与雨刮片组件", code:"WG1646741010 · 左右成套", img:"./assets/parts/wiper-arm-blade.jpg", contain:true, href:"./product-nx-glass.html?part=WG1646741010" },
+      // 04 后视镜系统
+      { series:"nx", cat:"mirror", tag:"HOWO NX · 04 后视镜系统", title:"NX 组合后视镜总成（主+广角）", code:"WG1642770001 / 0003", img:"./assets/parts/mirror-assembly.webp", contain:false, href:"./product-nx-mirror.html?part=WG1642770001" },
+      // 05 车身外饰件
+      { series:"nx", cat:"exterior", tag:"HOWO NX · 05 车身外饰件", title:"NX 前面罩蜂窝中网", code:"WG1664112061 · 进气格栅", img:"./assets/parts/front-grille.webp", contain:true, href:"./product-nx-exterior.html?part=WG1664112061" },
+      { series:"nx", cat:"exterior", tag:"HOWO NX · 05 车身外饰件", title:"NX 散热器前面罩面板", code:"WG1642111011 · 原厂开模", img:"./assets/parts/radiator-cover.webp", contain:true, href:"./product-nx-exterior.html?part=WG1642111011" },
+      { series:"nx", cat:"exterior", tag:"HOWO NX · 05 车身外饰件", title:"NX 前保险杠总成（含灯框位）", code:"WG1642241021 · 工程/公路版", img:"./assets/parts/front-bumper.webp", contain:true, href:"./product-nx-exterior.html?part=WG1642241021" },
+      // 06 仪表台与空调
+      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 仪表台主壳体总成", code:"AZ16D016000069 · LHD/RHD", img:"./assets/parts/dashboard-assembly.jpg", contain:true, href:"./product-nx-dash.html?part=AZ16D016000069" },
+      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 组合仪表盘总成（24V）", code:"WG97195800182 · CAN 总线", img:"./assets/parts/instrument-cluster.webp", contain:true, href:"./product-nx-dash.html?part=WG97195800182" },
+      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 暖风空调鼓风机总成", code:"WG1671820032 · 双风轮低噪", img:"./assets/parts/ac-blower.jpg", contain:true, href:"./product-nx-dash.html?part=WG1671820032" },
+      { series:"nx", cat:"dash", tag:"HOWO NX · 06 仪表台与空调", title:"NX 全铝空调蒸发箱总成", code:"WG1642820005 · 检漏保压", img:"./assets/parts/ac-evaporator.webp", contain:true, href:"./product-nx-dash.html?part=WG1642820005" },
+      // 07 座椅与内饰
+      { series:"nx", cat:"seat", tag:"HOWO NX · 07 座椅与内饰", title:"NX 气囊减震主驾座椅总成", code:"712-62307-6220 · 无套袋实拍", img:"./assets/parts/air-seat-clean.webp", contain:false, href:"./product-nx-seat.html?part=712-62307-6220" },
+      { series:"nx", cat:"seat", tag:"HOWO NX · 07 座椅与内饰", title:"NX 驾驶室卧铺与内饰套件", code:"WG1671690005 · 双卧铺软包", img:"./assets/nx-official-seat.jpg", contain:false, href:"./product-nx-seat.html?part=WG1671690005" },
+      // 08 悬置与举升
+      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 驾驶室液压举升泵总成", code:"WG9719820001 · CNHTC 原厂", img:"./assets/parts/cab-tilt-pump.jpg", contain:true, href:"./product-nx-susp.html?part=WG9719820001" },
+      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 驾驶室液压举升油缸", code:"WG9719820002 · 激光打码", img:"./assets/parts/cab-lifting-cylinder.webp", contain:true, href:"./product-nx-susp.html?part=WG9719820002" },
+      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 驾驶室气囊减震器总成", code:"AZ16D443000050 · 四点悬浮", img:"./assets/parts/cab-air-spring.jpg", contain:true, href:"./product-nx-susp.html?part=AZ16D443000050" },
+      { series:"nx", cat:"susp", tag:"HOWO NX · 08 悬置与举升", title:"NX 驾驶室后悬置螺旋减震器", code:"WG1642440088 · 弹簧减震", img:"./assets/parts/cab-rear-shock.jpg", contain:true, href:"./product-nx-susp.html?part=WG1642440088" },
 
       { series:"tx", cat:"body", tag:"HOWO TX · 清单陆续上线中", title:"TX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"./assets/parts/cab-assembly.webp", contain:false, href:"./product-tx-cab.html" },
       { series:"max", cat:"body", tag:"HOWO MAX · 清单陆续上线中", title:"MAX 驾驶室总成（支持按 VIN 配货）", code:"请留言提供 17 位 VIN 车架号", img:"https://truck-atlas-review-7c4m.vercel.app/images/nx-cab/cab-rear.webp", contain:false, href:"./product-max-cab.html" }
