@@ -150,8 +150,17 @@ document.addEventListener("DOMContentLoaded", () => {
   let activeType = "", activeModel = "NX", activeIdx = 0, closeTimer = 0;
 
   function itemUrl(idx) {
-    if (activeType === "steer") return "./product-steering.html";
-    if (activeModel === "NX" && idx === 0) return "./product-nx-cab.html";
+    if (activeType === "steer") {
+      const steerPages = ["./product-steering-gear.html", "./product-steering-pump.html", "./product-steering-rod.html"];
+      return steerPages[idx] || "./product-steering.html";
+    }
+    if (activeModel === "NX") {
+      const nxPages = [
+        "./product-nx-cab.html", "./product-nx-door.html", "./product-nx-glass.html", "./product-nx-mirror.html",
+        "./product-nx-exterior.html", "./product-nx-dash.html", "./product-nx-seat.html", "./product-nx-susp.html"
+      ];
+      return nxPages[idx] || "./product-nx-cab.html";
+    }
     return `./cab.html?series=${activeModel.toLowerCase()}&cat=${CAB_CATS[idx].key}`;
   }
   function renderDetail() {

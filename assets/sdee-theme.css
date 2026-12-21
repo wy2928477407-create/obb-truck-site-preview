@@ -642,3 +642,24 @@ button, input, textarea, select { font-family: inherit; }
   background: #ffffff;
   padding: 12px;
 }
+
+/* 我们的全球网络 (与参照站同款世界地图) */
+.wn-section { padding: 64px 0 46px; background: #ffffff; color: var(--ink); }
+.wn-section h2 { margin: 0; text-align: center; font-size: 32px; font-weight: 800; color: var(--navy); }
+.wn-legend { display: flex; justify-content: center; gap: 25px; align-items: center; padding: 0; list-style: none; margin: 16px 0 24px; color: #465c73; font-size: 14px; }
+.wn-legend li { display: flex; gap: 9px; align-items: center; }
+.wn-legend i, .wn-pin i { display: block; box-sizing: border-box; width: 10px; height: 10px; border: 2px solid #476b80; background: #fff; border-radius: 50%; }
+.wn-legend .wn-home-dot, .wn-pin.wn-base i { width: 14px; height: 14px; border-color: #194c88; background: radial-gradient(circle, #194c88 0 2px, #fff 2.4px); }
+.wn-map { position: relative; width: min(100%, 1400px); margin: 0 auto; isolation: isolate; }
+.wn-map > img { display: block; width: 100%; height: auto; aspect-ratio: 1440 / 560; }
+.wn-region { position: absolute; transform: translate(-50%, -50%); color: #566a7e; font-size: 13px; font-weight: 600; letter-spacing: .04em; pointer-events: none; }
+.wn-pin { position: absolute; width: 24px; height: 24px; transform: translate(-50%, -50%); display: grid; place-items: center; z-index: 2; color: #36576f; text-decoration: none; line-height: 1.1; }
+.wn-pin.wn-base { color: #183e69; }
+.wn-pin i { transition: box-shadow .18s, background .18s; }
+.wn-label { position: absolute; top: 50%; left: calc(50% + 12px); transform: translateY(-50%); font-size: 14px; font-weight: 600; white-space: nowrap; color: inherit; text-shadow: 0 1px 3px #fff, 0 -1px 2px #fff; }
+.wn-left .wn-label { right: calc(50% + 12px); left: auto; }
+.wn-tip { display: block; position: absolute; bottom: calc(100% + 2px); left: 50%; transform: translate(-50%, 3px); padding: 6px 10px; border-radius: 6px; white-space: nowrap; background: #143859; color: #ffffff; visibility: hidden; opacity: 0; font-size: 12px; transition: opacity .15s, transform .15s; pointer-events: none; }
+.wn-pin:hover, .wn-pin:focus-visible { z-index: 4; color: #053984; }
+.wn-pin:hover i, .wn-pin:focus-visible i { box-shadow: 0 0 0 4px rgba(71, 107, 128, 0.25); }
+.wn-pin:hover .wn-tip, .wn-pin:focus-visible .wn-tip { visibility: visible; opacity: 1; transform: translate(-50%, 0); }
+@media (max-width: 760px) { .wn-region, .wn-pin .wn-label { font-size: 10px; } }
